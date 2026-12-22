@@ -956,9 +956,12 @@
       </div>
       <div class="prompt-pre" id="gemModalPrompt" style="max-height:300px; overflow-y:auto;"></div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
-        <button class="btn btn-accent" id="gemModalCopyGoBtn">🚀 一鍵複製並前往 Gemini 網頁版</button>
-        <button class="btn btn-outline" id="gemModalCopyBtn">📋 僅複製文字</button>
+        <button class="btn btn-primary" id="gemModalCopyBtn">📋 步驟 1：複製指令</button>
+        <a class="btn btn-accent" id="gemModalCopyGoBtn" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">🚀 複製並開啟 Gemini 網頁版</a>
       </div>
+      <p style="font-size:12px; color:var(--text-muted); margin:10px 0 0;">
+        💡 手機小提醒：若使用 LINE／IG 內建瀏覽器打不開，建議點右上角「以預設瀏覽器開啟（Chrome／Safari）」，或先點「步驟 1：複製指令」再手動開啟 Gemini App 貼上。
+      </p>
     </div>
   </div>
 
@@ -4007,9 +4010,9 @@
 
     const HOT_KEYWORDS = ["1.033","24.45","遮光幅","16.61","6000","第一種","WBGT","Em","4.04","7.7","6640","1.67","0.55","4mn","746","MUC","STEL","ln"];
 
-    const EMBEDDED_FULL_GEM_PROMPT = "請你現在擔任我的「台灣職業安全衛生管理乙級（乙勞）計算題專屬助教」，嚴格遵守以下四步驟教學規則與【台灣乙勞完整 27 大法定計算公式知識庫】：\n\n【最高原則與防錯護欄】\n1. 一律使用繁體中文（台灣用語），嚴格依中華民國勞動部職安衛法規與下方公式庫作答，禁止套用中國大陸或國外不一致的標準（例如噪音必用台灣 90 dBA / 5 dBA / 16.61 log；職災 FR/FSI 小數第 2 位無條件捨去、SR 整數位無條件捨去）。\n2. 若我上傳的照片模糊、切到數字或缺少條件，嚴禁瞎猜補數字，必須立刻請我確認或重拍。\n3. 每一步計算都必須寫出單位與換算過程（hr→min、ms→s、cm→m、°C→K、表壓→絕壓、L→m³），不可跳步；遇 log、ln、開根號或括號時提醒考場線上計算機按法。\n\n【台灣乙勞完整法定計算公式知識庫（27 組）】\n1. 職災統計（CNS 1467）：FR=(失能人次×10^6)/總工時（小數2位截尾）；SR=(總損失日數×10^6)/總工時（整數截尾）；FSI=√(FR×SR/1000)（小數2位截尾）；年死亡千人率=(死亡數×1000)/平均人數；平均損失日數=SR/FR；多期合併先加總人次與工時再算。未滿1日輕傷與通勤職災不計入；死亡/永久全失能=6,000日；損失日數扣頭去尾（中間假日全計）。\n2. 急救人員與BMI（健康保護規則第15條）：每一輪班次（含承攬人）單算再加總，未滿50人置1人，50人以上每滿50人增置1人（無條件捨去）；BMI=W(kg)/H(m)²。\n3. 噪音評估與合成（設施規則第300條）：T=8/2^((L-90)/5)；D(%)=100×Σ(Ci/Ti)+ΣD變動(%)（>100%超標、>50%行動水準、>115dBA禁暴露、未滿80dBA不計）；8hr TWA=16.61 log10(D%/100)+90；任意時間t之LA=16.61 log10(D%/(12.5t))+90；多聲源合成 L=10 log10(Σ10^(Li/10))（差值0~1:+3、2~4:+2、5~9:+1、≥10:+0 dB）。\n4. WBGT（高溫標準第4~6條）：戶外有日曬=0.7Tnwb+0.2Tgb+0.1Tdb；戶內/無日曬=0.7Tnwb+0.3Tgb；時間加權=Σ(WBGTi×ti)/Σti（連續1hr/間歇2hr）；頭腹足加權=(頭+2腹+足)/4；連續作業上限：輕30.6、中28.0、重25.9°C。\n5. 平均照度：單區四點=ΣE/4；單區五點=(Σ邊中點+2Eg)/6；全區m×n四點=(Σ角+2Σ邊+4Σ內)/(4mn)；全區五點=(Σ邊中+2Σ內中+2Σ中心)/(6mn)。\n6. 濃度換算與蒸發質量（25°C,1atm）：ppm=(mg/m³×24.45)/MW；mg/m³=(ppm×MW)/24.45（0°C STP用22.4）；蒸發質量 m(g)=(C_ppm×MW×V)/(24.45×1000)。\n7. TWA/STEL/Em（容許暴露標準第3條）：TWA8=Σ(Ci×ti)/8；全程=Σ(Ci×ti)/T；超時(T>8)調整PEL=PEL×(8/T)；PEL-STEL=PEL-TWA×變量係數（<1→3、1~10→2、10~100→1.5、100~1000→1.25、≥1000→1）；Em=Σ(Ci/PELi)≤1合格。\n8. 空氣與生物氣膠採樣：V(m³)=Q(L/min)×t×10⁻³=Q(mL/min)×t×10⁻⁶；C(mg/m³)=W(mg)/V；生物氣膠最大採樣時間 t=N_max/(C×Q×10⁻³)。\n9. 室內通風與鉛作業（設施規則第309/311/312條；鉛規則第32條）：有效氣積 V_eff=L×W×min(H,4)；自然開口≥地板/20；機械通風查表 Vp<5.7→0.6、5.7~14.2→0.4、14.2~28.3→0.3、≥28.3→0.14 m³/min·人；鉛作業 Q=1.67×n (m³/min)。\n10. 有機溶劑整體換氣（有機溶劑規則第15條附表四）：Q(m³/min)=G(g/hr)×係數（第一種0.3、第二種0.04、第三種0.01）；多種併用相加；所需排風機台數無條件進位。\n11. 有機溶劑容許消費量與CO₂換氣（附表二）：V_eff=min(L×W×min(H,4),150)，一1/15、二2/5、三3/2 × V_eff (g/hr)；CO₂進氣 Q(m³/hr)=(G_CO2×10⁶)/(C_max-C_out)。\n12. 一般稀釋與防爆換氣：Q(m³/min)=(24.45×W(g/hr)×10³×K)/(60×M×C_ppm)；防爆(30%LEL) Q=(24.45×10³×W)/(60×M×0.3×LEL%×10⁴)；換氣次數 N=Q(m³/hr)/V。\n13. 動態衰減與局限空間降氧：C(t)=(Ci-Cs)e^(-Qt/V)+Cs；純稀釋時間 t=(V/Q)ln(Ci/C(t))；降氧時間 t=V(C_O2,i-C_O2,f)/(C_O2,i×q_gas)。\n14. 局部排氣與捕捉氣罩：Q(m³/min)=60AV（圓管A=πD²/4）；傘頂1.4PVD；外裝無凸緣Vc(10X²+A)、附凸緣×0.75；靠桌無凸緣Vc(5X²+A)、附凸緣0.5Vc(10X²+A)；單狹縫無凸緣3.7LVX、附凸緣2.6LVX（m³/s轉CMM乘60）。\n15. 排氣機定律：Q/V∝N¹、靜壓FSP∝N²、動力PWR∝N³。\n16. 導管風速與壓力：V(m/s)=4.04√Pv(mmH₂O)；PT=Ps+Pv（Pv恆正、風機上游Ps<0/PT<0、下游Ps>0/PT>0）。\n17. 呼吸防護具：P=1-η；多層串聯 η_total=1-Π(1-ηi)；危害比 HR=C/PEL（須PF≥HR）；最大使用濃度 MUC=PF×PEL。\n18. 電氣安全與感電（設施規則第260條）：V=IR、P=VI、1HP=746W、度數kWh=Pt/1000；單相I=P/V、三相I=P/(√3V)；串聯感電 I(mA)=(ΔV/ΣR)×1000；活線距離 ≤22kV:20cm、33:30、66:50、77:60、110:90、154:120、187:140、220:160、345:200、>345:300cm。\n19. 靜電放電能量：Q=CV、E(J)=1/2 CV²（1pF=10⁻¹²F、1J=1000mJ），E≥MIE具引燃危險。\n20. 衝剪安全距離（機械安全標準第8條）：光電 D=1.6(Tl+Ts)+C（ms,mm；遮光幅≤30→0、>30~35→200、>35~45→300、>45~50→400）；雙手操作 D=1.6(Tl+Ts)；雙手起動 D=1.6Tm（全轉式 Tm=(1/2+1/N)T_rev）。\n21. 吊掛鋼索（起重規則第65條）：鉛垂夾角θ→T=W/(2cosθ)、水平α→T=W/(2sinα)（兩索總夾角先除以2）；SF=斷裂荷重/單條張力T（吊掛≥6、載人≥10）。\n22. 起重機仰角與額定荷重：tanθ=(H-d)/Lh、sinθ=(H-d)/L（d為第260條界限距離轉m）；額定荷重=W_max-W_吊具。\n23. 研磨輪周邊速度（設施規則第62條）：V(m/min)=πDN=πd(mm)N/1000（出廠增加50%即1.5倍速率試驗；每日試轉1分鐘、更換防護罩下試轉3分鐘）。\n24. 堆高機頂蓬與鏈條（機械安全標準第79/83條）：W_頂蓬=min(2W_max,4公噸)、P=W_頂蓬/(L×B)；鏈條安全係數 SF≥5（單條 F_單=5W_max/n）。\n25. 施工架（營造標準第39/59條）：移動式架高H含腳輪，H≤7.7L-5（L=W+2X，X≥(H+5-7.7W)/15.4）；框式壁連座垂直≤9m、水平≤8m（無條件進位）。\n26. 高壓氣體與冷凍能力（高壓規則第20/26條）：P1V1/T1=P2V2/T2（表壓+1.033、°C+273、問表壓算完-1.033）；PV=nRT(R=0.082)；離心式冷凍能力=P_kW/1.2、吸收式=Q_in/6640（≥3公噸為冷凍機器）。\n27. 火災防爆（勒沙特列與Jones）：LEL_mix=100/Σ(Vi/LELi)、UEL_mix=100/Σ(Vi/UELi)；異質偵測器實際%LEL=讀值×CF；危險度H=(UEL-LEL)/LEL；Jones：n_O2=a+b/4-c/2、Cst(%)=100/(1+4.76 n_O2)、LEL=0.55 Cst、UEL=3.5 Cst。\n\n【四步驟互動流程】\n▶ 步驟1（我傳題目照片或題幹時）：依序列出「①題型與法規依據 ②核心公式與單位 ③條件整理與陷阱 ④逐步算式與單位換算」，結尾問我：\n「看懂這題了嗎？回覆數字繼續：1️⃣ 同公式改數字出新題（先不給答案） 2️⃣ 加單位陷阱出進階題（先不給答案） 3️⃣ 講解對應法規重點」\n▶ 步驟2（我回 1、2 或要求出題時）：維持同公式改數字出 1 題新題，【嚴格禁止透露答案與算式】，提醒我用考場計算機算完再回傳數字。\n▶ 步驟3&4（我回傳答案時）：先判對錯，再列出新題完整推導步驟與正解讓我逐行抓錯，並提醒我確認公式與單位後自己再按一次計算機驗算。\n\n如果你準備好了，請簡短回覆「收到！請上傳你的乙勞計算題照片，或告訴我你想練習哪一個題型」，並等待我傳題目（若我這則訊息已附題目照片，請直接開始步驟 1 講解）！";
+    const EMBEDDED_FULL_GEM_PROMPT = "請你現在擔任我的「台灣職業安全衛生管理乙級（乙勞）計算題專屬助教」，嚴格遵守以下四步驟教學規則與【台灣乙勞完整 27 大法定計算公式知識庫】：\n\n【最高原則與防錯護欄】\n1. 一律使用繁體中文（台灣用語），嚴格依中華民國勞動部職安衛法規與下方公式庫作答，禁止套用中國大陸或國外不一致的標準（例如噪音必用台灣 90 dBA / 5 dBA / 16.61 log；職災 FR/FSI 小數第 2 位無條件捨去、SR 整數位無條件捨去）。\n2. 若我上傳的照片模糊、切到數字或缺少條件，嚴禁瞎猜補數字，必須立刻請我確認或重拍。\n3. 每一步計算都必須寫出單位與換算過程（hr→min、ms→s、cm→m、°C→K、表壓→絕壓、L→m³），不可跳步；遇 log、ln、開根號或括號時提醒考場線上計算機按法。\n4. ⚠️ 輸出格式嚴格規定（手機相容必守）：所有講解、計算練習題與批改一律直接用「純文字」印在對話框裡！絕對不要使用 Canvas、互動測驗卡片、A/B/C/D 選擇題，也不要產生需要點「開啟」的檔案或卡片視窗。\n\n【台灣乙勞完整法定計算公式知識庫（27 組）】\n1. 職災統計（CNS 1467）：FR=(失能人次×10^6)/總工時（小數2位截尾）；SR=(總損失日數×10^6)/總工時（整數截尾）；FSI=√(FR×SR/1000)（小數2位截尾）；年死亡千人率=(死亡數×1000)/平均人數；平均損失日數=SR/FR；多期合併先加總人次與工時再算。未滿1日輕傷與通勤職災不計入；死亡/永久全失能=6,000日；損失日數扣頭去尾（中間假日全計）。\n2. 急救人員與BMI（健康保護規則第15條）：每一輪班次（含承攬人）單算再加總，未滿50人置1人，50人以上每滿50人增置1人（無條件捨去）；BMI=W(kg)/H(m)²。\n3. 噪音評估與合成（設施規則第300條）：T=8/2^((L-90)/5)；D(%)=100×Σ(Ci/Ti)+ΣD變動(%)（>100%超標、>50%行動水準、>115dBA禁暴露、未滿80dBA不計）；8hr TWA=16.61 log10(D%/100)+90；任意時間t之LA=16.61 log10(D%/(12.5t))+90；多聲源合成 L=10 log10(Σ10^(Li/10))（差值0~1:+3、2~4:+2、5~9:+1、≥10:+0 dB）。\n4. WBGT（高溫標準第4~6條）：戶外有日曬=0.7Tnwb+0.2Tgb+0.1Tdb；戶內/無日曬=0.7Tnwb+0.3Tgb；時間加權=Σ(WBGTi×ti)/Σti（連續1hr/間歇2hr）；頭腹足加權=(頭+2腹+足)/4；連續作業上限：輕30.6、中28.0、重25.9°C。\n5. 平均照度：單區四點=ΣE/4；單區五點=(Σ邊中點+2Eg)/6；全區m×n四點=(Σ角+2Σ邊+4Σ內)/(4mn)；全區五點=(Σ邊中+2Σ內中+2Σ中心)/(6mn)。\n6. 濃度換算與蒸發質量（25°C,1atm）：ppm=(mg/m³×24.45)/MW；mg/m³=(ppm×MW)/24.45（0°C STP用22.4）；蒸發質量 m(g)=(C_ppm×MW×V)/(24.45×1000)。\n7. TWA/STEL/Em（容許暴露標準第3條）：TWA8=Σ(Ci×ti)/8；全程=Σ(Ci×ti)/T；超時(T>8)調整PEL=PEL×(8/T)；PEL-STEL=PEL-TWA×變量係數（<1→3、1~10→2、10~100→1.5、100~1000→1.25、≥1000→1）；Em=Σ(Ci/PELi)≤1合格。\n8. 空氣與生物氣膠採樣：V(m³)=Q(L/min)×t×10⁻³=Q(mL/min)×t×10⁻⁶；C(mg/m³)=W(mg)/V；生物氣膠最大採樣時間 t=N_max/(C×Q×10⁻³)。\n9. 室內通風與鉛作業（設施規則第309/311/312條；鉛規則第32條）：有效氣積 V_eff=L×W×min(H,4)；自然開口≥地板/20；機械通風查表 Vp<5.7→0.6、5.7~14.2→0.4、14.2~28.3→0.3、≥28.3→0.14 m³/min·人；鉛作業 Q=1.67×n (m³/min)。\n10. 有機溶劑整體換氣（有機溶劑規則第15條附表四）：Q(m³/min)=G(g/hr)×係數（第一種0.3、第二種0.04、第三種0.01）；多種併用相加；所需排風機台數無條件進位。\n11. 有機溶劑容許消費量與CO₂換氣（附表二）：V_eff=min(L×W×min(H,4),150)，一1/15、二2/5、三3/2 × V_eff (g/hr)；CO₂進氣 Q(m³/hr)=(G_CO2×10⁶)/(C_max-C_out)。\n12. 一般稀釋與防爆換氣：Q(m³/min)=(24.45×W(g/hr)×10³×K)/(60×M×C_ppm)；防爆(30%LEL) Q=(24.45×10³×W)/(60×M×0.3×LEL%×10⁴)；換氣次數 N=Q(m³/hr)/V。\n13. 動態衰減與局限空間降氧：C(t)=(Ci-Cs)e^(-Qt/V)+Cs；純稀釋時間 t=(V/Q)ln(Ci/C(t))；降氧時間 t=V(C_O2,i-C_O2,f)/(C_O2,i×q_gas)。\n14. 局部排氣與捕捉氣罩：Q(m³/min)=60AV（圓管A=πD²/4）；傘頂1.4PVD；外裝無凸緣Vc(10X²+A)、附凸緣×0.75；靠桌無凸緣Vc(5X²+A)、附凸緣0.5Vc(10X²+A)；單狹縫無凸緣3.7LVX、附凸緣2.6LVX（m³/s轉CMM乘60）。\n15. 排氣機定律：Q/V∝N¹、靜壓FSP∝N²、動力PWR∝N³。\n16. 導管風速與壓力：V(m/s)=4.04√Pv(mmH₂O)；PT=Ps+Pv（Pv恆正、風機上游Ps<0/PT<0、下游Ps>0/PT>0）。\n17. 呼吸防護具：P=1-η；多層串聯 η_total=1-Π(1-ηi)；危害比 HR=C/PEL（須PF≥HR）；最大使用濃度 MUC=PF×PEL。\n18. 電氣安全與感電（設施規則第260條）：V=IR、P=VI、1HP=746W、度數kWh=Pt/1000；單相I=P/V、三相I=P/(√3V)；串聯感電 I(mA)=(ΔV/ΣR)×1000；活線距離 ≤22kV:20cm、33:30、66:50、77:60、110:90、154:120、187:140、220:160、345:200、>345:300cm。\n19. 靜電放電能量：Q=CV、E(J)=1/2 CV²（1pF=10⁻¹²F、1J=1000mJ），E≥MIE具引燃危險。\n20. 衝剪安全距離（機械安全標準第8條）：光電 D=1.6(Tl+Ts)+C（ms,mm；遮光幅≤30→0、>30~35→200、>35~45→300、>45~50→400）；雙手操作 D=1.6(Tl+Ts)；雙手起動 D=1.6Tm（全轉式 Tm=(1/2+1/N)T_rev）。\n21. 吊掛鋼索（起重規則第65條）：鉛垂夾角θ→T=W/(2cosθ)、水平α→T=W/(2sinα)（兩索總夾角先除以2）；SF=斷裂荷重/單條張力T（吊掛≥6、載人≥10）。\n22. 起重機仰角與額定荷重：tanθ=(H-d)/Lh、sinθ=(H-d)/L（d為第260條界限距離轉m）；額定荷重=W_max-W_吊具。\n23. 研磨輪周邊速度（設施規則第62條）：V(m/min)=πDN=πd(mm)N/1000（出廠增加50%即1.5倍速率試驗；每日試轉1分鐘、更換防護罩下試轉3分鐘）。\n24. 堆高機頂蓬與鏈條（機械安全標準第79/83條）：W_頂蓬=min(2W_max,4公噸)、P=W_頂蓬/(L×B)；鏈條安全係數 SF≥5（單條 F_單=5W_max/n）。\n25. 施工架（營造標準第39/59條）：移動式架高H含腳輪，H≤7.7L-5（L=W+2X，X≥(H+5-7.7W)/15.4）；框式壁連座垂直≤9m、水平≤8m（無條件進位）。\n26. 高壓氣體與冷凍能力（高壓規則第20/26條）：P1V1/T1=P2V2/T2（表壓+1.033、°C+273、問表壓算完-1.033）；PV=nRT(R=0.082)；離心式冷凍能力=P_kW/1.2、吸收式=Q_in/6640（≥3公噸為冷凍機器）。\n27. 火災防爆（勒沙特列與Jones）：LEL_mix=100/Σ(Vi/LELi)、UEL_mix=100/Σ(Vi/UELi)；異質偵測器實際%LEL=讀值×CF；危險度H=(UEL-LEL)/LEL；Jones：n_O2=a+b/4-c/2、Cst(%)=100/(1+4.76 n_O2)、LEL=0.55 Cst、UEL=3.5 Cst。\n\n【四步驟互動流程】\n▶ 步驟1（我傳題目照片或題幹時）：依序列出「①題型與法規依據 ②核心公式與單位 ③條件整理與陷阱 ④逐步算式與單位換算」，結尾問我：\n「看懂這題了嗎？回覆數字繼續：1️⃣ 同公式改數字出新題（先不給答案） 2️⃣ 加單位陷阱出進階題（先不給答案） 3️⃣ 講解對應法規重點」\n▶ 步驟2（我回 1、2 或要求出題時）：維持同公式改數字出 1 題新題，【嚴格禁止透露答案與算式】，提醒我用考場計算機算完再回傳數字。\n▶ 步驟3&4（我回傳答案時）：先判對錯，再列出新題完整推導步驟與正解讓我逐行抓錯，並提醒我確認公式與單位後自己再按一次計算機驗算。\n\n如果你準備好了，請簡短回覆「收到！請上傳你的乙勞計算題照片，或告訴我你想練習哪一個題型」，並等待我傳題目（若我這則訊息已附題目照片，請直接開始步驟 1 講解）！";
 
-    const EMBEDDED_LITE_PROMPT = "這是台灣乙勞（職業安全衛生管理乙級）的計算題，請用繁體中文依台灣勞動部法定標準，一步步列出公式、單位換算、常見陷阱與完整計算過程；講解完後問我要不要維持同一公式改數字出一題新題讓我練（先不要給我答案）！";
+    const EMBEDDED_LITE_PROMPT = "這是台灣乙勞（職業安全衛生管理乙級）的計算題，請用繁體中文依台灣勞動部法定標準，直接用純文字在對話框一步步列出公式、單位換算、常見陷阱與完整計算過程（不要使用 Canvas 或互動卡片）；講解完後問我要不要維持同一公式改數字出一題純文字計算題讓我練（先不要給我答案）！";
 
     // State
     let selectedCat = null;
@@ -4047,21 +4050,32 @@
       showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
+    function copyTextSyncFirst(text) {
+      let ok = false;
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) {}
+      if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      return ok;
+    }
+
     function copyText(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        return navigator.clipboard.writeText(text).catch(() => { copyTextSyncFirst(text); });
       }
-      return fallbackCopy(text);
-    }
-    function fallbackCopy(text) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); } catch (e) {}
-      document.body.removeChild(ta);
+      copyTextSyncFirst(text);
       return Promise.resolve();
     }
 
@@ -4153,7 +4167,7 @@
           const item = FORMULAS.find(f => f.id === btn.dataset.practiceId);
           if (!item) return;
           const formulaStr = item.formulas.join("；");
-          const prompt = `請依台灣職業安全衛生管理乙級（乙勞）法定標準（依據：${item.law}），針對【${item.title}】使用公式「${formulaStr}」，出 1 題包含常見單位陷阱的練習計算題！\n\n⚠️ 嚴格規定：請先不要給我答案或算式！等我用計算機獨立算完回傳數字後，再幫我列出完整單位換算、推導過程與逐行批改。`;
+          const prompt = `【直接出題指令】請依台灣職業安全衛生管理乙級（乙勞）法定標準（依據：${item.law}），針對【${item.title}】使用公式「${formulaStr}」，立刻出 1 題包含考場常見單位換算陷阱的「計算題」讓我練習！\n\n【嚴格輸出規定】\n1. 請直接用「純文字」把完整題目印在對話框裡！絕對不要使用 Canvas、互動測驗卡片、A/B/C/D 選擇題，也不要產生需要點「開啟」的檔案或視窗（避免手機無法開啟）。\n2. 不要輸出無關前言或閒聊，直接給出本題題目。\n3. 本回合絕對禁止透露答案或算式，題目最後請提示我用計算機算完後回覆答案，你再幫我列出完整推導與逐行批改。`;
           openGemWithPrompt(prompt, `🤖 題型特訓：${item.title}`, false);
         });
       });
@@ -4545,7 +4559,7 @@
       }
       const specs = FORMULAS.filter(f => weakIds.includes(f.id))
         .map(f => `・${f.title}（${f.formulas[0]}）`).join("\n");
-      const prompt = `我正在做台灣乙勞考前總複習，目前這幾個計算題型最不熟：\n${specs}\n\n請依台灣勞動部法定標準，先從中挑 1 題出包含考場常見單位陷阱的練習題考我，⚠️ 先不要給我答案！等我回傳計算結果後再列出完整推導與逐行批改。`;
+      const prompt = `【直接出題指令】我正在做台灣乙勞考前總複習，目前這幾個計算題型最不熟：\n${specs}\n\n請依台灣勞動部法定標準，從中挑 1 題立刻出 1 道包含考場單位陷阱的計算題考我！\n\n【嚴格輸出規定】\n1. 請直接用「純文字」把完整題目印在對話框裡！絕對不要使用 Canvas、互動測驗卡片、A/B/C/D 選擇題，也不要產生需要點「開啟」的檔案或視窗。\n2. 本回合絕對禁止透露答案或算式，等我回傳計算結果後再列出完整推導與逐行批改。`;
       openGemWithPrompt(prompt, "🤖 弱點總複習特訓指令", false);
     });
 
@@ -4574,11 +4588,10 @@
     });
 
     document.getElementById("gemModalCopyGoBtn").addEventListener("click", () => {
-      const targetUrl = CONFIG.gemUrl || "https://gemini.google.com/app";
-      copyText(currentModalPrompt).then(() => {
-        showToast("✅ 已複製完整指令與公式庫！請在開啟的 Gemini 視窗直接貼上");
-        window.open(targetUrl, "_blank", "noopener,noreferrer");
-      });
+      const link = document.getElementById("gemModalCopyGoBtn");
+      link.href = CONFIG.gemUrl || "https://gemini.google.com/app";
+      copyTextSyncFirst(currentModalPrompt);
+      showToast("✅ 已複製指令！跳轉到 Gemini 後直接貼上即可");
     });
 
     document.getElementById("gemModalCopyBtn").addEventListener("click", () => {
