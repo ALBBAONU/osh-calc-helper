@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣乙勞計算題｜看關鍵字找公式 互動診斷樹＆考前總複習</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafd;
+      --primary: #0f4c81;
+      --primary-dark: #0a365c;
+      --primary-soft: #e8f1fa;
+      --accent: #0d9488;
+      --accent-soft: #e6f7f5;
+      --warn: #c2410c;
+      --warn-bg: #fff7ed;
+      --warn-border: #fed7aa;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --text: #1e293b;
+      --text-muted: #526075;
+      --border: #dbe3ee;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 8px 24px rgba(15, 76, 129, 0.07);
+      --shadow-sm: 0 2px 8px rgba(15, 76, 129, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0b3962 0%, #0f4c81 58%, #0d7a8a 100%);
+      color: #fff;
+      padding: 24px 16px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      top: -120px;
+      right: -80px;
+      pointer-events: none;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 4.2vw, 30px);
+      line-height: 1.3;
+      letter-spacing: 0.3px;
+    }
+    .hero p {
+      margin: 0 0 18px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14.5px;
+      max-width: 740px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-gem {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    }
+    .btn-gem:hover { background: #f0f7ff; }
+    .btn-calc {
+      background: #0d9488;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 8px 15px;
+      line-height: 1.25;
+    }
+    .btn-calc:hover { background: #0f766e; }
+    .btn-calc-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      opacity: 0.92;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover { background: #0f766e; }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .btn-warn-outline {
+      background: #fff;
+      color: var(--warn);
+      border: 1.5px solid var(--warn-border);
+    }
+    .btn-warn-outline.active,
+    .btn-warn-outline:hover {
+      background: var(--warn-bg);
+      border-color: var(--warn);
+    }
+    .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 8px; }
+
+    /* Tabs */
+    .main-wrap {
+      max-width: 980px;
+      margin: -16px auto 48px;
+      padding: 0 14px;
+      position: relative;
+      z-index: 2;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: var(--surface);
+      padding: 8px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface-soft); color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(15, 76, 129, 0.24);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(194, 65, 12, 0.14);
+      color: var(--warn);
+    }
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    @media (max-width: 680px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+      .tab-btn { font-size: 13.5px; padding: 9px 6px; }
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 0;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Diagnostic Grid */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+    .cat-btn {
+      text-align: left;
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cat-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+    .cat-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 4px 12px rgba(15, 76, 129, 0.15);
+    }
+    .cat-icon { font-size: 24px; line-height: 1; }
+    .cat-name { font-size: 15px; font-weight: 800; color: var(--primary-dark); }
+    .cat-hint { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
+
+    .clue-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .clue-btn {
+      text-align: left;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .clue-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .clue-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .clue-q { font-size: 14.5px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .clue-tags { font-size: 12.5px; color: var(--text-muted); }
+
+    /* Formula Detail Card */
+    .detail-card {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .detail-cat {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .detail-title {
+      margin: 0;
+      font-size: 21px;
+      color: var(--primary-dark);
+      line-height: 1.3;
+    }
+    .law-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .formula-box {
+      background: #f0f6fc;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin: 14px 0;
+    }
+    .formula-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .formula-line {
+      font-family: "Consolas", "Courier New", "Microsoft JhengHei", monospace;
+      font-size: 17px;
+      font-weight: 800;
+      color: #0b2948;
+      margin: 5px 0;
+      word-break: break-word;
+    }
+    .formula-sub {
+      font-size: 13.5px;
+      color: #334155;
+      margin-top: 6px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 14px 0;
+    }
+    @media (max-width: 720px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .sub-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .sub-box h4 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .unit-list, .trap-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+    }
+    .unit-list li, .trap-list li { margin-bottom: 5px; }
+    .unit-badge {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-left: 4px;
+    }
+
+    .trap-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .trap-box h4 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      color: var(--warn);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .ref-table th, .ref-table td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: left;
+    }
+    .ref-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .mnemonic-bar {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: #115e59;
+      margin: 12px 0;
+    }
+
+    .detail-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Search Panel */
+    .search-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      flex: 1;
+      padding: 12px 15px;
+      border-radius: 11px;
+      border: 2px solid var(--border);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.12s;
+    }
+    .chip:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .mini-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mini-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+    .mini-card h3 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--primary-dark);
+    }
+    .mini-formula {
+      font-family: "Consolas", monospace;
+      font-size: 13px;
+      background: #f0f6fc;
+      padding: 7px 10px;
+      border-radius: 7px;
+      color: #0b2948;
+      font-weight: 700;
+    }
+    .mini-kw {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Quiz Panel */
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.25s ease;
+    }
+    .quiz-scenario {
+      background: #f8fafc;
+      border: 2px dashed #94a3b8;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .quiz-prompt-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .quiz-prompt-text {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 10px;
+    }
+    .quiz-ask {
+      font-size: 14px;
+      color: var(--warn);
+      font-weight: 700;
+      margin: 0;
+    }
+    .blank-panel {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .blank-panel-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .blank-row {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 15px;
+      line-height: 2;
+      color: var(--text);
+    }
+    .blank-row:last-child { margin-bottom: 0; }
+    .blank-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 1px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+      vertical-align: middle;
+      line-height: 1.5;
+    }
+    .blank-select {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #fff;
+      border: 2px solid #93c5fd;
+      border-radius: 8px;
+      padding: 4px 10px;
+      margin: 0 4px;
+      cursor: pointer;
+      outline: none;
+      max-width: 100%;
+      transition: all 0.15s ease;
+    }
+    .blank-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+    .blank-select.correct {
+      border-color: #16a34a;
+      background: #f0fdf4;
+      color: #166534;
+    }
+    .blank-select.wrong {
+      border-color: #dc2626;
+      background: #fef2f2;
+      color: #991b1b;
+    }
+    .blank-ans-tag {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 1px 8px;
+      border-radius: 6px;
+      margin-left: 4px;
+      vertical-align: middle;
+      line-height: 1.5;
+    }
+    .blank-ans-tag.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .blank-ans-tag.fix {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .quiz-score-banner {
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .quiz-score-banner.perfect {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      color: #166534;
+    }
+    .quiz-score-banner.partial {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      color: var(--warn);
+    }
+    .hidden { display: none !important; }
+
+    /* Empty state */
+    .empty-box {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+    }
+    .empty-box .big { font-size: 36px; margin-bottom: 8px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 999;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal h3 { margin: 0 0 10px; color: var(--primary-dark); font-size: 19px; }
+    .modal-step {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 9px;
+      font-size: 13.5px;
+    }
+    .modal-step strong { color: var(--primary-dark); }
+    .prompt-pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      margin: 10px 0;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      padding: 12px 16px 32px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <span class="badge-pill" id="schoolBadge">🛡️ 弘光科技大學｜乙勞證照考前總複習工具</span>
+        <span class="badge-pill">台灣勞動部乙勞法定標準・12 大必考題型</span>
+      </div>
+      <h1>乙勞計算題「看關鍵字找公式」互動診斷樹</h1>
+      <p>
+        專治「教材分章讀都會、考場打散就忘記要套哪條公式」！點 2 下秒找正確公式與單位陷阱，支援考前「遮公式快閃自測」，並一鍵串接 <strong>乙勞專屬 Gemini Gem</strong> 走完四步驟練習。
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-gem" id="openGemTopBtn">🤖 一鍵取得「乙勞專屬 AI 助教指令＋公式庫」➔ 前往 Gemini</button>
+        <a class="btn btn-calc" href="https://bcetsys-c.isha.org.tw/forProject/calculator_2021/index.html" target="_blank" rel="noopener noreferrer">
+          <span>🧮 乙勞計算機</span>
+          <span class="btn-calc-sub">模擬真實乙勞測驗時使用的計算機</span>
+        </a>
+        <button class="btn btn-ghost" id="openMethodBtn">📖 搭配 AI 四步驟學習法＆為何不做自動代算</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <nav class="tabs" aria-label="功能切換">
+      <button class="tab-btn active" data-tab="tree">🧭 互動診斷樹</button>
+      <button class="tab-btn" data-tab="search">⚡ 關鍵字快搜</button>
+      <button class="tab-btn" data-tab="quiz">🧠 考前快閃自測</button>
+      <button class="tab-btn" data-tab="weak">⚠️ 待加強清單 <span class="tab-count" id="weakCount">0</span></button>
+    </nav>
+
+    <!-- Tab 1: 互動診斷樹 -->
+    <section class="panel active" id="panel-tree">
+      <div class="card">
+        <div class="step-header">
+          <h2 class="step-title"><span class="step-num">1</span> 這道題目在講哪一個大情境？</h2>
+          <button class="btn btn-outline btn-sm" id="resetTreeBtn">🔄 重新診斷</button>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
+      </div>
+
+      <div class="card hidden" id="step2Card">
+        <div class="step-header">
+          <h2 class="step-title"><span class="step-num">2</span> 題目裡出現哪種關鍵線索？</h2>
+        </div>
+        <div class="clue-list" id="clueList"></div>
+      </div>
+
+      <div id="treeResultWrap"></div>
+    </section>
+
+    <!-- Tab 2: 關鍵字快搜 -->
+    <section class="panel" id="panel-search">
+      <div class="card">
+        <div class="search-box">
+          <input type="text" id="searchInput" class="search-input" placeholder="輸入題目關鍵字或常數，例如：1.033、遮光幅、24.45、16.61、第一種、6000、cos..." />
+          <button class="btn btn-outline" id="clearSearchBtn">清除</button>
+        </div>
+        <div class="chip-row" id="hotChips"></div>
+        <div class="result-grid" id="searchResults"></div>
+      </div>
+      <div id="searchDetailWrap"></div>
+    </section>
+
+    <!-- Tab 3: 考前快閃自測 -->
+    <section class="panel" id="panel-quiz">
+      <div class="card">
+        <div class="quiz-top">
+          <h2 class="step-title" style="margin:0;">🧠 考前總複習：關鍵公式＆陷阱空格填空自測</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm active" id="quizModeAll">全部 12 題型</button>
+            <button class="btn btn-warn-outline btn-sm" id="quizModeWeak">只測待加強清單</button>
+            <button class="btn btn-primary btn-sm" id="quizShuffleBtn">🔀 重新洗牌</button>
+          </div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="quizProgress" style="width:0%"></div></div>
+        <div id="quizBody"></div>
+      </div>
+    </section>
+
+    <!-- Tab 4: 待加強清單 -->
+    <section class="panel" id="panel-weak">
+      <div class="card">
+        <div class="step-header">
+          <h2 class="step-title" style="margin:0;">⚠️ 考前 10 分鐘急救包（我的待加強題型）</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent btn-sm" id="copyWeakPromptBtn">🤖 打包弱點去 Gemini Gem 出題特訓</button>
+            <button class="btn btn-outline btn-sm" id="clearWeakBtn">清空清單</button>
+          </div>
+        </div>
+        <div id="weakListWrap"></div>
+      </div>
+      <div id="weakDetailWrap"></div>
+    </section>
+  </main>
+
+  <footer>
+    本工具刻意<strong>不提供自動代算功能</strong>，確保考前維持親手按考場線上計算機的手感｜台灣職業安全衛生管理乙級（乙勞）備考輔助
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Method Modal -->
+  <div class="modal-backdrop" id="methodModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <h3 style="margin:0;">📖 乙勞計算題｜AI 四步驟實戰學習法</h3>
+        <button class="btn btn-outline btn-sm" data-close="methodModal">關閉</button>
+      </div>
+      <div class="modal-step"><strong>Step 1｜拍照要詳解：</strong>將教材原題（含公式與原題正解）拍清楚傳給「乙勞專屬 Gemini Gem」，請它依台灣法規逐步列出公式與單位換算。</div>
+      <div class="modal-step"><strong>Step 2｜改數字出類題：</strong>看懂後回覆「<strong>1</strong>」，讓 Gem 維持同一公式改掉數值重新出題（強制先不給答案）。</div>
+      <div class="modal-step"><strong>Step 3｜獨立親手演算：</strong>打開「<a href="https://bcetsys-c.isha.org.tw/forProject/calculator_2021/index.html" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700;">乙勞計算機（模擬真實乙勞測驗時使用的計算機）</a>」，自己按鍵獨立算出答案、熟悉考場手感。</div>
+      <div class="modal-step"><strong>Step 4｜逐行核對＋驗算：</strong>回傳答案讓 Gem 列出完整推導步驟抓錯，並確認公式與單位一致後自己驗算，不盲信 AI。</div>
+      <div class="mnemonic-bar" style="margin-top:12px;">
+        <strong>💡 為什麼本網頁「刻意不做自動代算機」？</strong><br />
+        乙勞電腦測驗考場只提供陽春的螢幕線上計算機，不能攜帶公式機。若工具直接幫你代公式算答案，反而會讓考生失去動手按計算機的能力；因此本網頁專注於<strong>「看題秒辨公式＋單位陷阱防呆＋考前自測」</strong>，把計算留給雙手！
+      </div>
+    </div>
+  </div>
+
+  <!-- Gem Link / Prompt Modal -->
+  <div class="modal-backdrop" id="gemModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <h3 style="margin:0;" id="gemModalTitle">🤖 乙勞計算題專屬 AI 助教（免設定・貼上即用）</h3>
+        <button class="btn btn-outline btn-sm" data-close="gemModal">關閉</button>
+      </div>
+      <p style="font-size:13.5px; color:var(--text-muted); margin:0 0 10px;" id="gemModalDesc">
+        已將「四步驟防呆系統指令」與「台灣 12 大法定公式知識庫」完整內嵌！不用額外匯入檔案，按下方按鈕<strong>複製並跳轉 Gemini 網頁版</strong>，進對話框按貼上（Ctrl+V / 長按貼上）再附上題目照片就能直接開跑：
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;" id="gemModalTabs">
+        <button class="btn btn-primary btn-sm" id="modeFullBtn">📦 完整版（四步驟指令＋12 大台灣公式庫）</button>
+        <button class="btn btn-outline btn-sm" id="modeLiteBtn">⚡ 精簡版（僅四步驟拍題提示詞）</button>
+      </div>
+      <div class="prompt-pre" id="gemModalPrompt" style="max-height:300px; overflow-y:auto;"></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+        <button class="btn btn-accent" id="gemModalCopyGoBtn">🚀 一鍵複製並前往 Gemini 網頁版</button>
+        <button class="btn btn-outline" id="gemModalCopyBtn">📋 僅複製文字</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 【作者設定區】建立好您的 Gemini 專屬 Gem 並開啟分享後，將連結貼在 gemUrl 即可！
+    // 範例：gemUrl: "https://gemini.google.com/gem/xxxxxxxxxxxx"
+    // =========================================================================
+    const CONFIG = {
+      gemUrl: "",
+      calcUrl: "https://bcetsys-c.isha.org.tw/forProject/calculator_2021/index.html",
+      schoolBadge: "🛡️ 弘光科技大學｜乙勞證照考前總複習工具"
+    };
+
+    const CATEGORIES = [
+      {
+        id: "stats",
+        icon: "🏥",
+        name: "職災統計指標",
+        hint: "受傷人次、總經歷工時、損失日數、死亡 6,000 日、FR / SR / FSI"
+      },
+      {
+        id: "physical",
+        icon: "🔊",
+        name: "物理危害（噪音／高溫）",
+        hint: "分貝 dBA、容許暴露時間、劑量 D、TWA、濕球／黑球／乾球 WBGT"
+      },
+      {
+        id: "chemical",
+        icon: "🧪",
+        name: "化學危害與通風換氣",
+        hint: "ppm、mg/m³、相加效應 Em、有機溶劑 1/2/3 種、稀釋換氣、局部排氣"
+      },
+      {
+        id: "mechanical",
+        icon: "⚙️",
+        name: "機械與吊掛安全",
+        hint: "衝剪機械光電／雙手安全距離、遮光幅 C、吊掛鋼索夾角與張力"
+      },
+      {
+        id: "gas_fire",
+        icon: "🔥",
+        name: "高壓氣體與火災防爆",
+        hint: "鋼瓶表壓力／溫度換算、1.033、+273、混合可燃氣體爆炸下限 LEL"
+      }
+    ];
+
+    const FORMULAS = [
+      {
+        id: "fr_sr_fsi",
+        cat: "stats",
+        catLabel: "🏥 職災統計指標",
+        clueTitle: "計算失能傷害頻率 (FR)、嚴重率 (SR) 或綜合傷害指數 (FSI)",
+        clueTags: "百萬工時、失能人次、損失日數、死亡 6000 日、輕傷未滿 1 日",
+        title: "職業災害統計指標（FR / SR / FSI）",
+        law: "勞動部職業災害統計計算規範（CNS 1467）",
+        formulas: [
+          "FR = (失能傷害總人次 × 10⁶) ÷ 總經歷工時",
+          "SR = (總損失日數 × 10⁶) ÷ 總經歷工時",
+          "FSI = √(FR × SR ÷ 1000)"
+        ],
+        units: [
+          "失能傷害總人次：損失日數 ≥ 1 日者才計入（通勤職災不計入） <span class='unit-badge'>人次</span>",
+          "死亡或永久全失能：固定計為 6,000 日；損失日數扣頭去尾（中間假日全計） <span class='unit-badge'>日</span>",
+          "取值規定：FR 與 FSI 取小數第 2 位截尾；SR 取整數位截尾 <span class='unit-badge'>無條件捨去</span>"
+        ],
+        traps: [
+          "<strong>台灣法定無條件捨去（不四捨五入）！</strong>FR、FSI 取至小數第 2 位（第 3 位無條件捨去）；<strong>SR 取至整數位（小數全部無條件捨去）</strong>！",
+          "未滿 1 日輕傷與<strong>上下班通勤職災</strong>皆不計入；算損失日數要「<strong>扣頭去尾</strong>」（受傷日、復工日不計，中間假日全計）。",
+          "死亡或永久全失能固定算 <strong>6,000 日</strong>；算 FSI 別忘記先除以 <strong>1,000</strong> 再開根號。"
+        ],
+        mnemonic: "口訣：「FR 算人頭（小數 2 位捨去）、SR 算天數（整數捨去），扣頭去尾不計通勤；FSI 乘完除一千再開根號！」",
+        keywords: ["FR", "SR", "FSI", "失能傷害", "頻率", "嚴重率", "綜合傷害指數", "6000", "6,000", "百萬工時", "損失日數", "輕傷"],
+        quizScenario: "某工廠全年總經歷工時 2,500,000 小時，發生死亡 1 人、暫時全失能 3 人（共損失 45 日）、未滿 1 日輕傷 5 人，求 FR、SR 與 FSI。",
+        quizAsk: "請完成下方公式分子與台灣法定取值陷阱填空！",
+        blanks: [
+          {
+            tag: "公式易混",
+            parts: ["失能傷害頻率 FR =（", " × 10⁶）÷ 總經歷工時；嚴重率 SR =（", " × 10⁶）÷ 總經歷工時"],
+            slots: [
+              { answer: "失能傷害總人次", options: ["失能傷害總人次", "總損失日數", "全廠受傷人數（含輕傷）"] },
+              { answer: "總損失日數", options: ["總損失日數", "失能傷害總人次", "總休假天數"] }
+            ]
+          },
+          {
+            tag: "扣分陷阱",
+            parts: ["台灣法定截尾規則：FR、FSI 取至 ", " ；SR 取至 ", " ！"],
+            slots: [
+              { answer: "小數第 2 位無條件捨去", options: ["小數第 2 位無條件捨去", "小數第 2 位四捨五入", "整數位無條件捨去"] },
+              { answer: "整數位無條件捨去", options: ["整數位無條件捨去", "小數第 2 位無條件捨去", "整數位四捨五入"] }
+            ]
+          },
+          {
+            tag: "計算常數",
+            parts: ["死亡或永久全失能固定計為 ", " ；未滿 1 日輕傷與上下班通勤職災 ", " 。"],
+            slots: [
+              { answer: "6,000 日", options: ["6,000 日", "3,000 日", "1,000 日"] },
+              { answer: "均不計入 FR/SR", options: ["均不計入 FR/SR", "僅計入 FR 不計 SR", "須全部計入"] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "noise",
+        cat: "physical",
+        catLabel: "🔊 物理危害",
+        clueTitle: "計算噪音容許時間 (T)、暴露劑量 (D) 或 8 小時平均音壓級 (TWA)",
+        clueTags: "分貝 dBA、90 dBA、5 分貝減半、16.61 log、行動水準 50%",
+        title: "噪音暴露評估（台灣 90 dBA / 5 dBA 減半原則）",
+        law: "《職業安全衛生設施規則》第 300 條",
+        formulas: [
+          "容許時間 T = 8 ÷ 2^((L - 90) ÷ 5)",
+          "暴露劑量 D (%) = 100 × (C₁/T₁ + C₂/T₂ + ... + Cₙ/Tₙ)",
+          "8小時 TWA = 16.61 × log₁₀(D ÷ 100) + 90"
+        ],
+        units: [
+          "L：實測音壓級（超過 115 dBA 禁止暴露） <span class='unit-badge'>dBA</span>",
+          "Cᵢ、Tᵢ：實際暴露時間與容許時間（單位要統一） <span class='unit-badge'>hr</span>",
+          "D：暴露劑量（>100% 超標、>50% 達行動水準） <span class='unit-badge'>%</span>"
+        ],
+        traps: [
+          "<strong>台灣標準是 90 dBA / 5 dBA 減半（係數 16.61）</strong>，千萬別被國外 85 dBA / 3 dBA 混淆！",
+          "題目若給暴露「分鐘」，一定要先除以 60 轉成「小時」再算 C/T。",
+          "在考場計算機按 <code>log(D/100)</code> 時，記得<strong>先算 D÷100，再按 log₁₀</strong>，不要按成 ln！"
+        ],
+        table: {
+          headers: ["音壓級 L (dBA)", "90", "95", "100", "105", "110", "115"],
+          rows: [["容許時間 T (hr)", "8", "4", "2", "1", "0.5", "0.25"]]
+        },
+        mnemonic: "口訣：「90 八小時，每加 5 分貝時間砍一半；TWA 就是 16.61 log(D/100) 再加 90！」",
+        keywords: ["噪音", "分貝", "dBA", "90", "95", "100", "16.61", "log", "劑量", "TWA", "容許時間", "減半", "行動水準"],
+        quizScenario: "勞工上午在 95 dBA 環境工作 2 小時，下午在 100 dBA 環境工作 1 小時，其餘時間在安靜辦公室，求噪音暴露劑量 D(%) 與 8 小時 TWA。",
+        quizAsk: "請填入台灣法定噪音基準、減半率與 TWA 換算常數！",
+        blanks: [
+          {
+            tag: "台灣標準",
+            parts: ["台灣 8 小時基準音壓級為 ", " ，音壓級每增加 ", " ，容許暴露時間減半。"],
+            slots: [
+              { answer: "90 dBA", options: ["90 dBA", "85 dBA", "80 dBA"] },
+              { answer: "5 dBA", options: ["5 dBA", "3 dBA", "10 dBA"] }
+            ]
+          },
+          {
+            tag: "公式常數",
+            parts: ["8 小時 TWA = ", " × log₁₀(D ÷ 100) + 90，其中劑量 D 超過 ", " 即達行動水準（85 dBA）。"],
+            slots: [
+              { answer: "16.61", options: ["16.61", "10", "20"] },
+              { answer: "50%", options: ["50%", "85%", "100%"] }
+            ]
+          },
+          {
+            tag: "容許時間",
+            parts: ["95 dBA 容許時間為 ", " ；100 dBA 容許時間為 ", " （超過 115 dBA 禁止暴露）。"],
+            slots: [
+              { answer: "4 小時", options: ["4 小時", "2 小時", "6 小時"] },
+              { answer: "2 小時", options: ["2 小時", "1 小時", "4 小時"] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "wbgt",
+        cat: "physical",
+        catLabel: "🔊 物理危害",
+        clueTitle: "計算高溫作業「綜合溫度熱指數 (WBGT)」",
+        clueTags: "自然濕球 Tnwb、黑球 Tgb、乾球 Tdb、戶外有日曬 vs 戶內無日曬",
+        title: "綜合溫度熱指數（WBGT）",
+        law: "《高溫作業勞工作息時間標準》",
+        formulas: [
+          "戶外有日曬：WBGT = 0.7 × Tnwb + 0.2 × Tgb + 0.1 × Tdb",
+          "戶內或無日曬：WBGT = 0.7 × Tnwb + 0.3 × Tgb"
+        ],
+        units: [
+          "Tnwb：自然濕球溫度（權重永遠最重 0.7） <span class='unit-badge'>°C</span>",
+          "Tgb：黑球溫度（反映輻射熱） <span class='unit-badge'>°C</span>",
+          "Tdb：乾球溫度（僅戶外有日曬才用） <span class='unit-badge'>°C</span>"
+        ],
+        traps: [
+          "<strong>戶內或戶外無日曬的題目常故意給乾球溫度 Tdb 當誘餌</strong>，千萬別代進去算！",
+          "係數總和一定等於 1.0（戶外 0.7+0.2+0.1；戶內 0.7+0.3），算完可秒檢核有沒有記反。",
+          "注意區分「自然濕球」與「乾球」，別把 0.7 乘到黑球溫度上。"
+        ],
+        mnemonic: "口訣：「濕球永遠 0.7！室內只看濕跟黑 (7:3)；室外日曬才找乾 (7:2:1)！」",
+        keywords: ["WBGT", "綜合溫度熱指數", "高溫", "濕球", "黑球", "乾球", "Tnwb", "Tgb", "Tdb", "日曬", "室內", "戶外"],
+        quizScenario: "某鑄造廠「室內無日曬」作業場所測得自然濕球 27°C、黑球 33°C、乾球 31°C，求 WBGT。",
+        quizAsk: "請填入 WBGT 各溫度權重與室內題目的干擾項判斷！",
+        blanks: [
+          {
+            tag: "戶內無日曬",
+            parts: ["戶內或無日曬：WBGT = ", " × Tnwb（自然濕球）＋ ", " × Tgb（黑球）"],
+            slots: [
+              { answer: "0.7", options: ["0.7", "0.5", "0.3"] },
+              { answer: "0.3", options: ["0.3", "0.2", "0.1"] }
+            ]
+          },
+          {
+            tag: "戶外有日曬",
+            parts: ["戶外有日曬：WBGT = 0.7 × Tnwb ＋ ", " × Tgb ＋ ", " × Tdb（乾球）"],
+            slots: [
+              { answer: "0.2", options: ["0.2", "0.3", "0.1"] },
+              { answer: "0.1", options: ["0.1", "0.2", "0.3"] }
+            ]
+          },
+          {
+            tag: "扣分陷阱",
+            parts: ["本題為「室內無日曬」，題目給的乾球溫度 31°C 應該 ", " 。"],
+            slots: [
+              { answer: "完全忽略不代入", options: ["完全忽略不代入", "乘以 0.1 代入", "取平均代入"] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "ppm_mg",
+        cat: "chemical",
+        catLabel: "🧪 化學危害與通風",
+        clueTitle: "氣狀有害物濃度單位互換（ppm ↔ mg/m³）",
+        clueTags: "分子量 MW、24.45、25°C、1 atm、ppm 換 mg/m³",
+        title: "有害物濃度單位換算（ppm ↔ mg/m³）",
+        law: "常溫常壓（25°C、1 atm）理想氣體莫耳體積換算",
+        formulas: [
+          "ppm = (mg/m³ × 24.45) ÷ 分子量 (MW)",
+          "mg/m³ = (ppm × 分子量 (MW)) ÷ 24.45"
+        ],
+        units: [
+          "ppm：百萬分之一體積濃度 <span class='unit-badge'>ppm</span>",
+          "mg/m³：每立方公尺毫克數 <span class='unit-badge'>mg/m³</span>",
+          "24.45：25°C、1 atm 下 1 莫耳氣體體積 <span class='unit-badge'>L/mol</span>"
+        ],
+        traps: [
+          "分子分母最常背反！記住：<strong>求 ppm 時 24.45 在上面；求 mg/m³ 時分子量在上面</strong>。",
+          "若題目特別註明「0°C（標準狀態 STP）」，常數要改成 <strong>22.4</strong>；沒特別寫一律用 <strong>24.45</strong>。",
+          "若題目只給化學式（如甲苯 C₇H₈）而沒直接寫分子量，要自己用原子量加總（C=12, H=1 → 92）。"
+        ],
+        mnemonic: "口訣：「求 mg/m³（質量）就把分子量 MW 放分子！常溫常壓永遠找 24.45！」",
+        keywords: ["ppm", "mg/m3", "mg/m³", "24.45", "22.4", "分子量", "MW", "濃度換算", "單位換算"],
+        quizScenario: "25°C、1 atm 下，作業環境測得甲苯（分子量 92）濃度為 188 mg/m³，請換算為 ppm。",
+        quizAsk: "請填入分子分母正確位置與不同溫度下的氣體常數！",
+        blanks: [
+          {
+            tag: "分子分母",
+            parts: ["mg/m³ 轉 ppm：ppm = (mg/m³ × ", " ) ÷ ", " "],
+            slots: [
+              { answer: "24.45", options: ["24.45", "分子量 MW", "1000"] },
+              { answer: "分子量 MW", options: ["分子量 MW", "24.45", "22.4"] }
+            ]
+          },
+          {
+            tag: "反向換算",
+            parts: ["ppm 轉 mg/m³：mg/m³ = (ppm × ", " ) ÷ 24.45"],
+            slots: [
+              { answer: "分子量 MW", options: ["分子量 MW", "24.45", "60"] }
+            ]
+          },
+          {
+            tag: "溫度陷阱",
+            parts: ["25°C 常溫常壓用 24.45；若題目改指定 0°C 標準狀態（STP），常數要改成 ", " 。"],
+            slots: [
+              { answer: "22.4", options: ["22.4", "24.45", "1.033"] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "twa_em",
+        cat: "chemical",
+        catLabel: "🧪 化學危害與通風",
+        clueTitle: "計算 8 小時日時量平均濃度 (TWA) 或多種有害物相加效應 (Em)",
+        clueTags: "多時段採樣、除以 8、混合物、PEL、Em ≤ 1 合格判定",
+        title: "8 小時平均濃度（TWA）與混合物相加效應（Em）",
+        law: "《勞工作業場所容許暴露標準》",
+        formulas: [
+          "TWA = (C₁×T₁ + C₂×T₂ + ... + Cₙ×Tₙ) ÷ 8",
+          "相加效應 Em = C₁/PEL₁ + C₂/PEL₂ + ... + Cₙ/PELₙ"
+        ],
+        units: [
+          "Tᵢ：各時段暴露時間（加總未滿 8 hr，分母仍為 8） <span class='unit-badge'>hr</span>",
+          "Cᵢ、PELᵢ：實測濃度與容許濃度（兩者單位必須一致） <span class='unit-badge'>ppm 或 mg/m³</span>",
+          "判定：Em ≤ 1 合格；Em > 1 超標不合格 <span class='unit-badge'>無因次</span>"
+        ],
+        traps: [
+          "算 8 小時 TWA 時，<strong>即使只暴露 6 小時（另 2 小時濃度為 0），分母還是固定除以 8</strong>，別除以 6！",
+          "算相加效應 Em 時，題目常故意一個給 ppm、一個給 mg/m³，<strong>一定要先統一單位再相除！</strong>",
+          "先看清題目有無說明各物質屬於「相乘」或「獨立效應」；無特別說明且性質相近才算相加效應 Em。"
+        ],
+        mnemonic: "口訣：「TWA 分子加總固定除以 8；混合 Em 實測除以容許，總和超過 1 就超標！」",
+        keywords: ["TWA", "Em", "相加效應", "混合物", "PEL", "容許濃度", "8小時", "時量平均", "超標"],
+        quizScenario: "作業區同時存在甲苯（實測 60 ppm，PEL 100 ppm）與二甲苯（實測 50 ppm，PEL 100 ppm），判定是否超標。",
+        quizAsk: "請填入 TWA 分母陷阱與混合物相加效應 Em 的判定規則！",
+        blanks: [
+          {
+            tag: "TWA 陷阱",
+            parts: ["計算 8 小時 TWA = Σ(Cᵢ × Tᵢ) ÷ ", " （即使勞工只暴露 6 小時，分母仍不變！）"],
+            slots: [
+              { answer: "8", options: ["8", "6（實際暴露時數）", "24"] }
+            ]
+          },
+          {
+            tag: "相加效應",
+            parts: ["混合物相加效應 Em = Σ（ ", " ），判定標準為 Em ", " 才算合格。"],
+            slots: [
+              { answer: "實測濃度 Cᵢ ÷ 容許濃度 PELᵢ", options: ["實測濃度 Cᵢ ÷ 容許濃度 PELᵢ", "容許濃度 PELᵢ ÷ 實測濃度 Cᵢ", "Cᵢ × PELᵢ"] },
+              { answer: "≤ 1", options: ["≤ 1", "≤ 100", "≤ 0.5"] }
+            ]
+          },
+          {
+            tag: "單位檢核",
+            parts: ["若甲苯給 ppm、二甲苯給 mg/m³，計算前須確保每組 Cᵢ 與對應 PELᵢ 的單位 ", " 。"],
+            slots: [
+              { answer: "完全一致才能相除", options: ["完全一致才能相除", "可直接相除免換算", "全部要先乘以 60"] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "organic_vent",
+        cat: "chemical",
+        catLabel: "🧪 化學危害與通風",
+        clueTitle: "依《有機溶劑中毒預防規則》算第 1、2、3 種法定整體換氣量",
+        clueTags: "第一種 0.3、第二種 0.04、第三種 0.01、每小時消費量 g/hr",
+        title: "有機溶劑法定整體換氣量（Q = G × 係數）",
+        law: "《有機溶劑中毒預防規則》第 15 條及附表四",
+        formulas: [
+          "第一種有機溶劑：Q = 0.3 × G",
+          "第二種有機溶劑：Q = 0.04 × G",
+          "第三種有機溶劑：Q = 0.01 × G"
+        ],
+        units: [
+          "Q：每分鐘所需換氣量 <span class='unit-badge'>m³/min</span>",
+          "G：作業時間內「1 小時」之有機溶劑消費量 <span class='unit-badge'>g/hr</span>"
+        ],
+        traps: [
+          "<strong>題目給「8 小時消費量」或「公斤 (kg)」是最愛考的雙重陷阱！</strong>務必先換成 <code>g/hr</code> 再乘係數！",
+          "算出的 Q 單位已經是 <strong>m³/min（每分鐘）</strong>，別傻傻再除以 60！",
+          "若是多種有機溶劑混合，且題目給定分類，各別依所屬種類算完後再相加（或依混存物規定判斷主成分種類）。"
+        ],
+        table: {
+          headers: ["有機溶劑分類", "代表物質舉例", "法定係數", "公式 (G 為 g/hr)"],
+          rows: [
+            ["第一種", "三氯甲烷、二硫化碳、三氯乙烯", "0.3", "Q = 0.3 × G (m³/min)"],
+            ["第二種", "甲苯、二甲苯、正己烷、丙酮", "0.04", "Q = 0.04 × G (m³/min)"],
+            ["第三種", "汽油、煤油、松節油", "0.01", "Q = 0.01 × G (m³/min)"]
+          ]
+        },
+        mnemonic: "口訣：「一三、二四點零、三零點零一（0.3 / 0.04 / 0.01），G 記得換成『每小時幾公克』！」",
+        keywords: ["有機溶劑", "整體換氣", "第一種", "第二種", "第三種", "0.3", "0.04", "0.01", "消費量", "g/hr"],
+        quizScenario: "作業場所每 8 小時消耗第二種有機溶劑（甲苯）共 4 公斤，依有機溶劑中毒預防規則求每分鐘必要換氣量 Q。",
+        quizAsk: "請填入第一、二、三種法定係數與消費量 G 的必殺單位陷阱！",
+        blanks: [
+          {
+            tag: "法定係數",
+            parts: ["Q = G × 係數：第一種為 ", " 、第二種為 ", " 、第三種為 ", " 。"],
+            slots: [
+              { answer: "0.3", options: ["0.3", "0.4", "0.03"] },
+              { answer: "0.04", options: ["0.04", "0.4", "0.03"] },
+              { answer: "0.01", options: ["0.01", "0.1", "0.04"] }
+            ]
+          },
+          {
+            tag: "單位陷阱",
+            parts: ["代入公式的消費量 G 單位必須先換算成 ", " ；直接算出的換氣量 Q 單位為 ", " 。"],
+            slots: [
+              { answer: "g/hr（每小時公克）", options: ["g/hr（每小時公克）", "kg/hr（每小時公斤）", "g/min（每分鐘公克）"] },
+              { answer: "m³/min（每分鐘）", options: ["m³/min（每分鐘）", "m³/hr（每小時）", "L/min（每分鐘公升）"] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "dilution_vent",
+        cat: "chemical",
+        catLabel: "🧪 化學危害與通風",
+        clueTitle: "給蒸發量、分子量、容許濃度與安全係數 K，算稀釋換氣量或換氣次數",
+        clueTags: "蒸發量 W、安全係數 K、容許濃度 ppm、換氣次數 N = Q/V、比重 SG",
+        title: "一般稀釋換氣量（含安全係數 K）與換氣次數",
+        law: "工業通風稀釋換氣設計原理（25°C、1 atm）",
+        formulas: [
+          "Q (m³/hr) = (24.45 × W × 10³ × K) ÷ (M × C)",
+          "Q (m³/min) = (24.45 × W × 10³ × K) ÷ (60 × M × C)",
+          "換氣次數 N (次/hr) = Q (m³/hr) ÷ 房間體積 V (m³)"
+        ],
+        units: [
+          "W：有害物每小時蒸發量（若給 L/hr × 比重 SG × 1000 → g/hr） <span class='unit-badge'>g/hr</span>",
+          "M：分子量；C：容許或控制濃度 <span class='unit-badge'>ppm</span>",
+          "K：安全係數（混合不均勻修正，通常 3～10） <span class='unit-badge'>無因次</span>"
+        ],
+        traps: [
+          "看清楚題目要的是 <strong>m³/hr（每小時）</strong> 還是 <strong>m³/min（每分鐘，分母多除以 60）</strong>！",
+          "若題目給液體消耗「公升 L/hr」與「比重 SG」，一定要先乘 <code>SG × 1000</code> 轉成公克 <code>g/hr</code>。",
+          "算換氣次數 <code>N = Q / V</code> 時，分子 Q 要用 <code>m³/hr</code>（若手上只有 m³/min 要先乘 60）。"
+        ],
+        mnemonic: "口訣：「先用 W/M×24.45 變氣體體積，除容許濃度 C 再乘安全係數 K；算換氣次數就拿每小時風量除以房間體積！」",
+        keywords: ["稀釋換氣", "安全係數", "K", "蒸發量", "換氣次數", "比重", "SG", "24.45", "整體換氣", "體積"],
+        quizScenario: "某作業室容積 500 m³，每小時蒸發有機溶劑 1,000 g（MW=92，PEL=100 ppm），取安全係數 K=5，求必要換氣量 (m³/min) 與每小時換氣次數。",
+        quizAsk: "請完成稀釋換氣公式單位轉換與換氣次數填空！",
+        blanks: [
+          {
+            tag: "時間轉換",
+            parts: ["Q (m³/min) = (24.45 × W × 10³ × K) ÷（ ", " × M × C），其中安全係數 K 通常取 ", " 。"],
+            slots: [
+              { answer: "60（小時轉分鐘）", options: ["60（小時轉分鐘）", "1（不必轉換）", "24"] },
+              { answer: "3 ～ 10", options: ["3 ～ 10", "0.1 ～ 0.5", "60 ～ 100"] }
+            ]
+          },
+          {
+            tag: "液體蒸發",
+            parts: ["若題目改給液體消耗量「L/hr」與比重「SG」，轉成 W (g/hr) 須計算 ", " 。"],
+            slots: [
+              { answer: "L/hr × SG × 1,000", options: ["L/hr × SG × 1,000", "L/hr ÷ SG", "L/hr × 24.45"] }
+            ]
+          },
+          {
+            tag: "換氣次數",
+            parts: ["每小時換氣次數 N (次/hr) = ", " ÷ 室內空間體積 V (m³)。"],
+            slots: [
+              { answer: "每小時換氣量 Q (m³/hr)", options: ["每小時換氣量 Q (m³/hr)", "每分鐘換氣量 Q (m³/min)", "控制風速 V (m/s)"] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "local_exhaust",
+        cat: "chemical",
+        catLabel: "🧪 化學危害與通風",
+        clueTitle: "給氣罩面積／圓形風管直徑與控制風速，算局部排氣風量 (Q)",
+        clueTags: "Q = 60 A V、風速 m/s、圓形風管直徑 cm、CMM",
+        title: "局部排氣裝置排氣量（Q = 60 × A × V）",
+        law: "工業通風局部排氣基本流體連續方程式",
+        formulas: [
+          "Q = 60 × A × V",
+          "圓形風管截面積 A = π × D² ÷ 4 ≈ 0.785 × D²"
+        ],
+        units: [
+          "Q：排氣量（CMM = Cubic Meter per Minute） <span class='unit-badge'>m³/min</span>",
+          "A：氣罩開口或風管截面積（矩形＝長×寬） <span class='unit-badge'>m²</span>",
+          "V：控制風速或搬運風速 <span class='unit-badge'>m/s</span>"
+        ],
+        traps: [
+          "<strong>風管直徑或氣罩長寬幾乎都給「公分 (cm)」</strong>，務必先除以 100 換成「公尺 (m)」再平方！",
+          "風速是每秒 (m/s)，排氣量常問每分鐘 (CMM)，<strong>最容易忘記乘以 60</strong>！",
+          "看清楚題目給的是「直徑 D」還是「半徑 r」，半徑公式是 <code>πr²</code>、直徑公式是 <code>πD²/4</code>。"
+        ],
+        mnemonic: "口訣：「Q 等於 60 AV，公分先除一百變公尺，圓管面積 0.785 乘直徑平方！」",
+        keywords: ["局部排氣", "Q=60AV", "60AV", "風速", "風管", "直徑", "截面積", "CMM", "氣罩", "控制風速"],
+        quizScenario: "一圓形導管直徑為 30 公分，測得管內搬運風速為 15 m/s，求此局部排氣裝置的排氣量 Q (m³/min)。",
+        quizAsk: "請填入局部排氣排氣量常數、圓管面積公式與公分換算陷阱！",
+        blanks: [
+          {
+            tag: "核心公式",
+            parts: ["排氣量 Q (m³/min) = ", " × 截面積 A (m²) × 風速 V (m/s)"],
+            slots: [
+              { answer: "60", options: ["60", "1", "3600"] }
+            ]
+          },
+          {
+            tag: "圓管面積",
+            parts: ["已知圓管「直徑 D」，截面積 A = ", " ；題目給直徑 30 公分須先換算成 ", " 再代入平方！"],
+            slots: [
+              { answer: "πD² ÷ 4（≈ 0.785 D²）", options: ["πD² ÷ 4（≈ 0.785 D²）", "πD²", "2πD"] },
+              { answer: "0.3 公尺 (m)", options: ["0.3 公尺 (m)", "3 公尺 (m)", "直接代 30"] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "press_distance",
+        cat: "mechanical",
+        catLabel: "⚙️ 機械與吊掛安全",
+        clueTitle: "計算動力衝剪機械安全距離（光電式／雙手操作式／雙手起動式）",
+        clueTags: "D = 1.6(Tl+Ts)+C、連續遮光幅、毫秒 ms、追加距離 C、轉速 rpm",
+        title: "衝剪機械安全距離計算",
+        law: "《機械設備器具安全標準》第 8 條",
+        formulas: [
+          "光電式安全裝置：D = 1.6 × (Tl + Ts) + C",
+          "安全一行程雙手操作式：D = 1.6 × (Tl + Ts)",
+          "雙手起動式安全裝置：D = 1.6 × Tm"
+        ],
+        units: [
+          "D：安全距離；C：追加距離 <span class='unit-badge'>mm</span>",
+          "Tl、Ts、Tm：反應與急停時間（手伸速度 1.6 mm/ms） <span class='unit-badge'>ms (毫秒)</span>"
+        ],
+        traps: [
+          "<strong>時間若給「秒 (s)」，一定要先 × 1,000 轉成「毫秒 (ms)」</strong>，直接代入會小一千倍！",
+          "只有<strong>光電式</strong>需要加上遮光幅追加距離 <strong>C</strong>；雙手操作式不用加 C！",
+          "連續遮光幅「超過 30、35 以下」是 200 mm（30 mm 剛好含在內是 0 mm），邊界值要看清楚！"
+        ],
+        table: {
+          headers: ["光電式連續遮光幅", "30 mm 以下", "超過 30～35 mm", "超過 35～45 mm", "超過 45～50 mm"],
+          rows: [["追加距離 C (mm)", "0", "200", "300", "400"]]
+        },
+        mnemonic: "口訣：「手伸 1.6 乘毫秒！光電加 C 記『30 歸零、35 兩百、45 三百、50 四百』！」",
+        keywords: ["衝剪", "安全距離", "光電式", "雙手操作", "雙手起動", "1.6", "Tl", "Ts", "遮光幅", "追加距離", "毫秒", "rpm"],
+        quizScenario: "某動力衝床裝設光電式安全裝置，Tl = 0.05 秒、Ts = 150 毫秒，連續遮光幅為 35 mm，求最小安全距離 D (mm)。",
+        quizAsk: "請完成衝剪安全距離係數、時間單位與遮光幅查表填空！",
+        blanks: [
+          {
+            tag: "公式與單位",
+            parts: ["光電式：D = ", " × (Tl + Ts) + C，其中 Tl、Ts 單位必須統一轉為 ", " （0.05 秒 = 50 ms）。"],
+            slots: [
+              { answer: "1.6", options: ["1.6", "1.033", "2.5"] },
+              { answer: "毫秒 (ms)", options: ["毫秒 (ms)", "秒 (s)", "分鐘 (min)"] }
+            ]
+          },
+          {
+            tag: "裝置差別",
+            parts: ["「安全一行程雙手操作式」安全距離公式為 D = 1.6(Tl + Ts)， ", " 追加距離 C。"],
+            slots: [
+              { answer: "不需加上", options: ["不需加上", "同樣須查表加上", "固定加 200 mm"] }
+            ]
+          },
+          {
+            tag: "遮光幅查表",
+            parts: ["連續遮光幅 30 mm 以下 C = ", " ；超過 30～35 mm（含 35 mm）C = ", " 。"],
+            slots: [
+              { answer: "0 mm", options: ["0 mm", "100 mm", "200 mm"] },
+              { answer: "200 mm", options: ["200 mm", "300 mm", "400 mm"] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "wire_rope",
+        cat: "mechanical",
+        catLabel: "⚙️ 機械與吊掛安全",
+        clueTitle: "計算雙股吊掛鋼索承受張力 (T) 或鋼索安全係數 (SF)",
+        clueTags: "鋼索吊掛、兩索夾角、鉛垂夾角 cos、水平夾角 sin、安全係數 ≥ 6",
+        title: "吊掛鋼索張力與安全係數",
+        law: "《起重升降機具安全規則》第 65 條（吊掛用鋼索安全係數 ≥ 6）",
+        formulas: [
+          "與「鉛垂線」夾角 θ：T = W ÷ (2 × cos θ)",
+          "與「水平面」夾角 α：T = W ÷ (2 × sin α)",
+          "安全係數 SF = 鋼索斷裂荷重 ÷ 單條鋼索張力 T"
+        ],
+        units: [
+          "W：吊掛重物總重量；T：單條鋼索承受張力 <span class='unit-badge'>kgf 或 公噸</span>",
+          "安全係數 SF：一般荷載用 ≥ 6；載人用 ≥ 10 <span class='unit-badge'>無因次</span>"
+        ],
+        traps: [
+          "<strong>最常死在角度定義！</strong>題目常給「<strong>兩條鋼索之間的總夾角 Φ</strong>（如 60° 或 120°）」，記得先除以 2 變 <code>θ = Φ/2</code> 再代 <code>cos θ</code>！",
+          "口訣檢核：兩條鋼索夾角越大（越平），張力 T 一定<strong>越大</strong>（超過 W/2）；夾角 120° 時每條張力剛好等於物重 W！",
+          "算安全係數時，分母是「<strong>單條鋼索</strong>的張力 T」，別把整件重物 W 直接拿去當單條張力！"
+        ],
+        table: {
+          headers: ["兩索總夾角 Φ", "0°（垂直）", "60°", "90°", "120°"],
+          rows: [
+            ["與鉛垂夾角 θ (=Φ/2)", "0°", "30°", "45°", "60°"],
+            ["單條張力 T", "0.50 W", "0.58 W", "0.71 W", "1.00 W"]
+          ]
+        },
+        mnemonic: "口訣：「兩索夾角先切半，鉛垂用 cos、水平用 sin；夾到 120 度張力等於整塊重物！」",
+        keywords: ["鋼索", "吊掛", "張力", "安全係數", "cos", "sin", "夾角", "鉛垂", "水平", "斷裂荷重", "120度"],
+        quizScenario: "以兩條等長鋼索吊掛 10 公噸重物，兩條鋼索之間的夾角為 120°，鋼索斷裂荷重為 60 公噸，求單條張力與安全係數。",
+        quizAsk: "請完成三角函數選擇、兩索夾角陷阱與法定安全係數填空！",
+        blanks: [
+          {
+            tag: "三角函數",
+            parts: ["兩條對稱鋼索：已知與「鉛垂線」夾角 θ 用 T = W ÷ (2 × ", " )；已知與「水平面」夾角 α 則改用 ", " 。"],
+            slots: [
+              { answer: "cos θ", options: ["cos θ", "sin θ", "tan θ"] },
+              { answer: "sin α", options: ["sin α", "cos α", "tan α"] }
+            ]
+          },
+          {
+            tag: "夾角陷阱",
+            parts: ["本題給「兩條鋼索之間的總夾角 120°」，代入 cos θ 時 θ 應取 ", " （此時每條張力剛好等於 1.00 W）。"],
+            slots: [
+              { answer: "60°（總夾角除以 2）", options: ["60°（總夾角除以 2）", "120°（直接代入）", "30°"] }
+            ]
+          },
+          {
+            tag: "安全係數",
+            parts: ["依《起重升降機具安全規則》第 65 條，吊掛用鋼索安全係數 SF = 斷裂荷重 ÷ 單條張力 T，應在 ", " 以上。"],
+            slots: [
+              { answer: "6", options: ["6", "3", "4"] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "high_pressure",
+        cat: "gas_fire",
+        catLabel: "🔥 高壓氣體與防爆",
+        clueTitle: "計算高壓氣體鋼瓶在不同溫度或體積下的壓力變化",
+        clueTags: "P1V1/T1 = P2V2/T2、表壓力 +1.033、絕對溫度 +273、鋼瓶曝曬",
+        title: "高壓氣體壓力與溫度換算（波以耳-查理定律）",
+        law: "理想氣體狀態方程式（台灣高壓氣體慣用公制單位）",
+        formulas: [
+          "(P₁ × V₁) ÷ T₁ = (P₂ × V₂) ÷ T₂",
+          "定容鋼瓶（V₁ = V₂）：P₁ ÷ T₁ = P₂ ÷ T₂",
+          "絕對壓力 P = 表壓力 + 1.033 kgf/cm² ；絕對溫度 T = °C + 273"
+        ],
+        units: [
+          "P：必須為「絕對壓力」（1 atm = 1.033 kgf/cm²） <span class='unit-badge'>kgf/cm²(abs)</span>",
+          "T：必須為「絕對溫度 K」（攝氏 + 273） <span class='unit-badge'>K</span>"
+        ],
+        traps: [
+          "<strong>壓力表讀值都是「表壓力」</strong>，代入前一定要先 <strong>+ 1.033</strong>！",
+          "<strong>算完 P₂ 之後還沒結束！</strong>如果題目問「壓力表讀值（表壓力）」，最後一定要記得 <strong>− 1.033</strong> 換回來！",
+          "攝氏溫度絕對不能直接相除（例如 20°C 升到 40°C 絕不是壓力變 2 倍），一定要先 <strong>+ 273</strong>！"
+        ],
+        mnemonic: "口訣：「算前壓力加 1.033、溫度加 273；算完看清問表壓，記得減回 1.033！」",
+        keywords: ["高壓氣體", "鋼瓶", "表壓力", "絕對壓力", "1.033", "273", "絕對溫度", "P1/T1", "波以耳", "查理"],
+        quizScenario: "一高壓氣體鋼瓶在 27°C 時壓力表讀值為 100 kgf/cm²，日曬升溫至 57°C 後，壓力表讀值會變為多少 kgf/cm²？",
+        quizAsk: "請完成絕對壓力、絕對溫度轉換與考場最常忘記的收尾動作填空！",
+        blanks: [
+          {
+            tag: "算前換算",
+            parts: ["代入 P₁/T₁ = P₂/T₂ 前，表壓力必須先 ", " 轉絕對壓力；攝氏溫度必須先 ", " 轉絕對溫度 K。"],
+            slots: [
+              { answer: "加上 1.033 kgf/cm²", options: ["加上 1.033 kgf/cm²", "減去 1.033 kgf/cm²", "乘以 1.033"] },
+              { answer: "加上 273", options: ["加上 273", "乘以 273", "直接用 °C 相除"] }
+            ]
+          },
+          {
+            tag: "收尾陷阱",
+            parts: ["算出新的絕對壓力 P₂ 後，因為題目問的是「壓力表讀值（表壓力）」，最後一定要記得 ", " ！"],
+            slots: [
+              { answer: "再減回 1.033", options: ["再減回 1.033", "再加一次 1.033", "直接當最終答案"] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "lel_mix",
+        cat: "gas_fire",
+        catLabel: "🔥 高壓氣體與防爆",
+        clueTitle: "計算混合可燃性氣體爆炸下限 (LEL) 或氣體偵測器 %LEL 讀值",
+        clueTags: "勒夏特列定律、LEL、爆炸下限、體積百分比、偵測器讀值",
+        title: "混合氣體爆炸下限（勒夏特列定律）與偵測器換算",
+        law: "火災爆炸預防——勒夏特列定律（Le Chatelier's Law）",
+        formulas: [
+          "LEL_mix (%) = 100 ÷ (V₁/LEL₁ + V₂/LEL₂ + ... + Vₙ/LELₙ)",
+          "實際氣體濃度 (%) = 該氣體 LEL (%) × (偵測器 %LEL 讀值 ÷ 100)"
+        ],
+        units: [
+          "Vᵢ：各可燃氣體占「混合可燃氣體總體積」之百分比（ΣVᵢ = 100） <span class='unit-badge'>%</span>",
+          "LELᵢ：各氣體單獨存在時之爆炸下限 <span class='unit-badge'>%</span>"
+        ],
+        traps: [
+          "確認各可燃氣體體積比 <code>V₁ + V₂ + ...</code> 加總是否等於 <strong>100%</strong>；若給體積份數（如 2:3），要先轉成 40% 與 60%！",
+          "別把分子分母寫反！是 <strong>Vᵢ 除以 LELᵢ</strong>，總和放在 <strong>100 的分母</strong>。",
+          "算氣體偵測器讀值（例如甲烷 LEL=5%，儀器顯示 20% LEL）時，實際濃度是 <code>5% × 20% = 1%</code>（即 10,000 ppm）。"
+        ],
+        mnemonic: "口訣：「混合下限找夏特列：一百除以（各體積比除以各 LEL 的總和）！」",
+        keywords: ["爆炸下限", "LEL", "勒夏特列", "可燃性氣體", "混合氣體", "偵測器", "火災", "爆炸"],
+        quizScenario: "混合可燃氣體含甲烷 60%（LEL 5%）與丙烷 40%（LEL 2.1%），求此混合氣體之爆炸下限 LEL_mix (%)。",
+        quizAsk: "請完成勒夏特列定律公式結構與氣體偵測器讀值換算填空！",
+        blanks: [
+          {
+            tag: "公式結構",
+            parts: ["混合爆炸下限 LEL_mix (%) = ", " ÷（ ", " ）"],
+            slots: [
+              { answer: "100", options: ["100", "1", "24.45"] },
+              { answer: "V₁/LEL₁ + V₂/LEL₂ + ...", options: ["V₁/LEL₁ + V₂/LEL₂ + ...", "LEL₁/V₁ + LEL₂/V₂ + ...", "V₁×LEL₁ + V₂×LEL₂"] }
+            ]
+          },
+          {
+            tag: "前提檢核",
+            parts: ["各可燃性氣體體積百分比 V₁ + V₂ + ... 加總必須等於 ", " ；若給體積比 2:3 須先轉成 40% 與 60%。"],
+            slots: [
+              { answer: "100%", options: ["100%", "10%", "1%"] }
+            ]
+          },
+          {
+            tag: "偵測器讀值",
+            parts: ["甲烷 LEL 為 5%，若氣體偵測器顯示「20% LEL」，實際甲烷濃度為 ", " 。"],
+            slots: [
+              { answer: "1%（5% × 20%）", options: ["1%（5% × 20%）", "20%（直接讀值）", "25%（5% + 20%）"] }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const HOT_KEYWORDS = ["1.033", "24.45", "遮光幅", "16.61", "6000", "第一種", "WBGT", "Em", "60AV", "cos", "LEL", "換氣次數"];
+
+    // 內嵌完整「乙勞專屬 AI 助教系統指令 ＋ 台灣 12 大法定計算公式知識庫」（免匯入檔案，貼進 Gemini 即用！）
+    const EMBEDDED_FULL_GEM_PROMPT = `請你現在擔任我的「台灣職業安全衛生管理乙級（乙勞）計算題專屬助教」，嚴格遵守以下四步驟教學規則與台灣法定公式標準：
+
+【最高原則與防錯護欄】
+1. 一律使用繁體中文（台灣用語），嚴格依中華民國勞動部職安衛法規與下方【台灣乙勞 12 大法定公式庫】作答，禁止套用中國大陸或國外不一致的標準（例如噪音必須用台灣 90 dBA / 5 dBA 減半率與 16.61 log，不可用 85 dBA / 3 dBA）。
+2. 若我上傳的照片模糊、切到數字或缺少條件，嚴禁瞎猜補數字，必須立刻請我確認或重拍。
+3. 每一步計算都必須寫出單位與換算過程（hr→min、ms→s、cm→m、°C→K、表壓→絕壓），不可跳步；遇 log、開根號或括號時提醒考場陽春線上計算機的按鍵順序。
+
+【台灣乙勞 12 大法定計算公式庫】
+1. 職災統計（CNS 1467）：FR=(失能總人次×10^6)/總經歷工時（小數第2位截尾）；SR=(總損失日數×10^6)/總經歷工時（整數位截尾）；FSI=√(FR×SR/1000)（小數第2位截尾）。未滿1日輕傷與上下班通勤不計入；死亡/永久全失能=6,000日；損失日數扣頭去尾（中間假日全計）。
+2. 噪音評估（設施規則第300條）：T=8/2^((L-90)/5)；D(%)=100×Σ(Ci/Ti)（>100%超標、>50%行動水準、>115dBA禁止暴露）；TWA=16.61×log10(D/100)+90。
+3. 衝剪安全距離（機械設備器具安全標準第8條）：光電式 D=1.6(Tl+Ts)+C（Tl,Ts為ms、D,C為mm；連續遮光幅≤30→C=0、>30~35→200、>35~45→300、>45~50→400）；安全一行程雙手操作 D=1.6(Tl+Ts)；雙手起動 D=1.6Tm。
+4. 綜合溫度熱指數 WBGT（高溫作業標準）：戶外有日曬=0.7Tnwb+0.2Tgb+0.1Tdb；戶內/無日曬=0.7Tnwb+0.3Tgb（不用Tdb）。
+5. 濃度換算（25°C,1atm）：ppm=(mg/m³×24.45)/MW；mg/m³=(ppm×MW)/24.45（0°C STP用22.4）。
+6. 8小時TWA與相加效應（容許暴露標準）：TWA=Σ(Ci×Ti)/8（分母固定8）；Em=Σ(Ci/PELi)（≤1合格，各組單位需統一）。
+7. 有機溶劑法定整體換氣（有機溶劑規則第15條附表四）：Q(m³/min)=G(g/hr)×係數（第一種0.3、第二種0.04、第三種0.01）。
+8. 一般稀釋換氣與換氣次數（25°C）：Q(m³/hr)=(24.45×W(g/hr)×10^3×K)/(M×C(ppm))；Q(m³/min)分母再除以60；換氣次數 N=Q(m³/hr)/V(m³)；液體體積轉質量 W=L/hr×比重SG×1000。
+9. 局部排氣風量：Q(m³/min)=60×A(m²)×V(m/s)；圓形風管 A=πD²/4≈0.785D²（D需先轉公尺m）。
+10. 高壓氣體：P1V1/T1=P2V2/T2（定容 P1/T1=P2/T2）；絕對壓力=表壓+1.033 kgf/cm²（問表壓算完記得減回1.033）；絕對溫度=°C+273。
+11. 混合可燃氣體爆炸下限（勒夏特列定律）：LEL_mix(%)=100/Σ(Vi/LELi)（ΣVi=100%）；實際濃度(%)=LEL×(%LEL讀值/100)。
+12. 吊掛鋼索張力與安全係數（起重規則第65條）：兩條對稱鋼索與鉛垂夾角θ→T=W/(2cosθ)、與水平夾角α→T=W/(2sinα)（給兩索總夾角Φ要先除以2）；SF=斷裂荷重/單條張力T（吊掛用≥6、載人≥10）。
+
+【四步驟互動流程】
+▶ 步驟1（我傳題目照片或題幹時）：依序列出「①題型與法規依據 ②核心公式與單位 ③條件整理與陷阱 ④逐步算式與單位換算」，結尾問我：
+「看懂這題了嗎？回覆數字繼續：1️⃣ 同公式改數字出新題（先不給答案） 2️⃣ 加單位陷阱出進階題（先不給答案） 3️⃣ 講解對應法規重點」
+▶ 步驟2（我回 1、2 或要求出題時）：維持同公式改數字出 1 題新題，【嚴格禁止透露答案與算式】，提醒我用計算機算完再回傳數字。
+▶ 步驟3&4（我回傳答案時）：先判對錯，再列出新題完整推導步驟與正解讓我逐行抓錯，並提醒我確認公式與單位後自己再按一次計算機驗算。
+
+如果你準備好了，請簡短回覆「收到！請上傳你的乙勞計算題照片，或告訴我你想練習哪一個題型」，並等待我傳題目（若我這則訊息已附題目照片，請直接開始步驟 1 講解）！`;
+
+    const EMBEDDED_LITE_PROMPT = "這是台灣乙勞（職業安全衛生管理乙級）的計算題，請用繁體中文依台灣勞動部法定標準，一步步列出公式、單位換算、常見陷阱與完整計算過程；講解完後問我要不要維持同一公式改數字出一題新題讓我練（先不要給我答案）！";
+
+    // State
+    let selectedCat = null;
+    let selectedFormulaId = null;
+    let weakIds = loadWeakIds();
+    let quizDeck = [];
+    let quizIdx = 0;
+    let quizChecked = false;
+    let quizShowFull = false;
+    let quizOnlyWeak = false;
+    let quizShuffledOpts = {};
+    let quizUserAnswers = {};
+    let currentModalPrompt = "";
+
+    function loadWeakIds() {
+      try {
+        const raw = localStorage.getItem("osh_calc_weak_v1");
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    function saveWeakIds() {
+      try {
+        localStorage.setItem("osh_calc_weak_v1", JSON.stringify(weakIds));
+      } catch (e) {}
+      document.getElementById("weakCount").textContent = weakIds.length;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      }
+      return fallbackCopy(text);
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      return Promise.resolve();
+    }
+
+    function openGemWithPrompt(promptText, titleText, showModeSwitch = false) {
+      currentModalPrompt = promptText;
+      document.getElementById("gemModalTitle").textContent = titleText || "🤖 乙勞計算題專屬 AI 助教（免設定・貼上即用）";
+      document.getElementById("gemModalPrompt").textContent = promptText;
+      document.getElementById("gemModalTabs").classList.toggle("hidden", !showModeSwitch);
+      document.getElementById("gemModalDesc").innerHTML = showModeSwitch
+        ? "已將「四步驟防呆系統指令」與「台灣 12 大法定公式知識庫」完整內嵌！不用額外匯入檔案，按下方按鈕<strong>一鍵複製並前往 Gemini 網頁版</strong>，貼上（Ctrl+V / 長按貼上）再附上題目照片就能直接開跑："
+        : "已將這個題型的<strong>台灣法定公式與防錯規則</strong>打包成專屬練習指令！按下方按鈕<strong>一鍵複製並前往 Gemini 網頁版</strong>貼上即可開始練題：";
+      document.getElementById("gemModal").classList.add("open");
+    }
+
+    function toggleWeak(id) {
+      const idx = weakIds.indexOf(id);
+      if (idx >= 0) {
+        weakIds.splice(idx, 1);
+        showToast("已從「待加強清單」移除");
+      } else {
+        weakIds.push(id);
+        showToast("⚠️ 已加入「考前待加強清單」！");
+      }
+      saveWeakIds();
+      refreshAllDynamicViews();
+    }
+
+    function buildFormulaDetailHTML(item) {
+      const isWeak = weakIds.includes(item.id);
+      const formulasHtml = item.formulas.map(f => `<div class="formula-line">${f}</div>`).join("");
+      const unitsHtml = item.units.map(u => `<li>${u}</li>`).join("");
+      const trapsHtml = item.traps.map(t => `<li>${t}</li>`).join("");
+      let tableHtml = "";
+      if (item.table) {
+        const ths = item.table.headers.map(h => `<th>${h}</th>`).join("");
+        const trs = item.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
+        tableHtml = `<table class="ref-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+      }
+      return `
+        <article class="detail-card">
+          <div class="detail-head">
+            <div>
+              <span class="detail-cat">${item.catLabel}</span>
+              <h3 class="detail-title">${item.title}</h3>
+              <div class="law-note">📌 依據：${item.law}</div>
+            </div>
+            <button class="btn btn-warn-outline btn-sm ${isWeak ? "active" : ""}" data-toggle-weak="${item.id}">
+              ${isWeak ? "★ 已在待加強清單" : "⚠️ 加入待加強清單"}
+            </button>
+          </div>
+
+          <div class="formula-box">
+            <div class="formula-label">📐 台灣乙勞法定標準公式</div>
+            ${formulasHtml}
+          </div>
+
+          <div class="two-col">
+            <div class="sub-box">
+              <h4>📏 代號意義與法定單位</h4>
+              <ul class="unit-list">${unitsHtml}</ul>
+            </div>
+            <div class="trap-box">
+              <h4>🚨 考場 3 大扣分陷阱</h4>
+              <ul class="trap-list">${trapsHtml}</ul>
+            </div>
+          </div>
+
+          ${tableHtml}
+
+          <div class="mnemonic-bar">💡 ${item.mnemonic}</div>
+
+          <div class="detail-footer">
+            <span style="font-size:13px; color:var(--text-muted);">看懂公式了嗎？找 Gemini 出題並搭配考場計算機親手練手感：</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="btn btn-outline btn-sm" href="${CONFIG.calcUrl}" target="_blank" rel="noopener noreferrer" title="模擬真實乙勞測驗時使用的計算機">🧮 乙勞計算機（模擬真實測驗）</a>
+              <button class="btn btn-accent btn-sm" data-practice-id="${item.id}">🤖 用這題型去 Gemini 出題練習</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function attachDetailHandlers(container) {
+      container.querySelectorAll("[data-toggle-weak]").forEach(btn => {
+        btn.addEventListener("click", () => toggleWeak(btn.dataset.toggleWeak));
+      });
+      container.querySelectorAll("[data-practice-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = FORMULAS.find(f => f.id === btn.dataset.practiceId);
+          if (!item) return;
+          const formulaStr = item.formulas.join("；");
+          const prompt = `請依台灣職業安全衛生管理乙級（乙勞）法定標準（依據：${item.law}），針對【${item.title}】使用公式「${formulaStr}」，出 1 題包含常見單位陷阱的練習計算題！\n\n⚠️ 嚴格規定：請先不要給我答案或算式！等我用計算機獨立算完回傳數字後，再幫我列出完整單位換算、推導過程與逐行批改。`;
+          openGemWithPrompt(prompt, `🤖 題型特訓：${item.title}`, false);
+        });
+      });
+    }
+
+    // --- Tab 1: Diagnostic Tree ---
+    function renderCategories() {
+      const grid = document.getElementById("catGrid");
+      grid.innerHTML = CATEGORIES.map(c => `
+        <button class="cat-btn ${selectedCat === c.id ? "selected" : ""}" data-cat="${c.id}">
+          <span class="cat-icon">${c.icon}</span>
+          <span class="cat-name">${c.name}</span>
+          <span class="cat-hint">${c.hint}</span>
+        </button>
+      `).join("");
+      grid.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedCat = btn.dataset.cat;
+          selectedFormulaId = null;
+          renderCategories();
+          renderClues();
+          document.getElementById("treeResultWrap").innerHTML = "";
+          document.getElementById("step2Card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+    }
+
+    function renderClues() {
+      const card = document.getElementById("step2Card");
+      const list = document.getElementById("clueList");
+      if (!selectedCat) {
+        card.classList.add("hidden");
+        return;
+      }
+      card.classList.remove("hidden");
+      const items = FORMULAS.filter(f => f.cat === selectedCat);
+      list.innerHTML = items.map(f => `
+        <button class="clue-btn ${selectedFormulaId === f.id ? "selected" : ""}" data-fid="${f.id}">
+          <div class="clue-q">${f.clueTitle}</div>
+          <div class="clue-tags">常見線索：${f.clueTags}</div>
+        </button>
+      `).join("");
+      list.querySelectorAll(".clue-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedFormulaId = btn.dataset.fid;
+          renderClues();
+          renderTreeResult();
+          document.getElementById("treeResultWrap").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+
+    function renderTreeResult() {
+      const wrap = document.getElementById("treeResultWrap");
+      if (!selectedFormulaId) { wrap.innerHTML = ""; return; }
+      const item = FORMULAS.find(f => f.id === selectedFormulaId);
+      if (!item) return;
+      wrap.innerHTML = buildFormulaDetailHTML(item);
+      attachDetailHandlers(wrap);
+    }
+
+    // --- Tab 2: Keyword Search ---
+    function renderHotChips() {
+      const row = document.getElementById("hotChips");
+      row.innerHTML = `<span style="font-size:12.5px;color:var(--text-muted);align-self:center;font-weight:700;">🔥 熱門快搜：</span>` +
+        HOT_KEYWORDS.map(k => `<button class="chip" data-kw="${k}">${k}</button>`).join("");
+      row.querySelectorAll(".chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          document.getElementById("searchInput").value = ch.dataset.kw;
+          renderSearchResults();
+        });
+      });
+    }
+
+    function renderSearchResults() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const box = document.getElementById("searchResults");
+      const matches = FORMULAS.filter(f => {
+        if (!q) return true;
+        const hay = [f.title, f.catLabel, f.clueTitle, f.clueTags, f.law, f.mnemonic, ...f.formulas, ...f.keywords].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (!matches.length) {
+        box.innerHTML = `<div class="empty-box" style="grid-column:1/-1;"><div class="big">🔍</div>找不到「${q}」相關公式，試試看輸入單位或常數（如 1.033、24.45、遮光幅、WBGT）。</div>`;
+        return;
+      }
+
+      box.innerHTML = matches.map(f => `
+        <div class="mini-card" data-open-search="${f.id}">
+          <div>
+            <div style="font-size:12px; color:var(--accent); font-weight:800; margin-bottom:4px;">${f.catLabel}${weakIds.includes(f.id) ? " ・ ★待加強" : ""}</div>
+            <h3>${f.title}</h3>
+          </div>
+          <div class="mini-formula">${f.formulas[0]}</div>
+          <div class="mini-kw">關鍵字：${f.clueTags}</div>
+        </div>
+      `).join("");
+
+      box.querySelectorAll("[data-open-search]").forEach(el => {
+        el.addEventListener("click", () => {
+          const item = FORMULAS.find(f => f.id === el.dataset.openSearch);
+          const wrap = document.getElementById("searchDetailWrap");
+          wrap.innerHTML = buildFormulaDetailHTML(item);
+          attachDetailHandlers(wrap);
+          wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+
+    // --- Tab 3: Cloze Fill-in-the-Blank Quiz ---
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function prepareQuizCardState(item) {
+      quizChecked = false;
+      quizShowFull = false;
+      quizUserAnswers = {};
+      quizShuffledOpts = {};
+      if (!item || !item.blanks) return;
+      item.blanks.forEach((b, bi) => {
+        b.slots.forEach((s, si) => {
+          quizShuffledOpts[`${bi}_${si}`] = shuffleArray(s.options);
+        });
+      });
+    }
+
+    function initQuiz(shuffle = true) {
+      const source = quizOnlyWeak ? FORMULAS.filter(f => weakIds.includes(f.id)) : [...FORMULAS];
+      quizDeck = shuffle ? shuffleArray(source) : [...source];
+      quizIdx = 0;
+      prepareQuizCardState(quizDeck[0]);
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const body = document.getElementById("quizBody");
+      const prog = document.getElementById("quizProgress");
+      if (!quizDeck.length) {
+        prog.style.width = "0%";
+        body.innerHTML = `<div class="empty-box"><div class="big">🎉</div>目前「待加強清單」是空的！可以先切換回「全部 12 題型」開始考前空格填空自測。</div>`;
+        return;
+      }
+      const item = quizDeck[quizIdx];
+      const pct = Math.round(((quizIdx + 1) / quizDeck.length) * 100);
+      prog.style.width = pct + "%";
+
+      let totalSlots = 0;
+      let correctSlots = 0;
+      const blanksHtml = item.blanks.map((b, bi) => {
+        let rowHtml = `<span class="blank-tag">${b.tag}</span>`;
+        b.parts.forEach((part, pi) => {
+          rowHtml += part;
+          if (pi < b.slots.length) {
+            const key = `${bi}_${pi}`;
+            const slot = b.slots[pi];
+            totalSlots++;
+            const val = quizUserAnswers[key] || "";
+            const isOk = val === slot.answer;
+            if (quizChecked && isOk) correctSlots++;
+            const cls = quizChecked ? (isOk ? "correct" : "wrong") : "";
+            const opts = (quizShuffledOpts[key] || slot.options).map(opt =>
+              `<option value="${opt}" ${val === opt ? "selected" : ""}>${opt}</option>`
+            ).join("");
+            rowHtml += `<select class="blank-select ${cls}" data-slot="${key}" ${quizChecked ? "disabled" : ""}>
+              <option value="">（請選擇 ▾）</option>${opts}
+            </select>`;
+            if (quizChecked) {
+              rowHtml += isOk
+                ? `<span class="blank-ans-tag ok">✓ 正確</span>`
+                : `<span class="blank-ans-tag fix">✗ 正解：${slot.answer}</span>`;
+            }
+          }
+        });
+        return `<div class="blank-row">${rowHtml}</div>`;
+      }).join("");
+
+      const scoreBannerHtml = quizChecked ? `
+        <div class="quiz-score-banner ${correctSlots === totalSlots ? "perfect" : "partial"}">
+          <span>${correctSlots === totalSlots
+            ? `🎉 全對 ${correctSlots} / ${totalSlots}！你已經牢記【${item.title}】的關鍵公式與陷阱！`
+            : `⚠️ 本題答對 ${correctSlots} / ${totalSlots} 格，紅字處已標出考場最容易搞混的正解！`}</span>
+          <button class="btn btn-outline btn-sm" id="toggleFullCardBtn">${quizShowFull ? "🔼 收合完整公式卡" : "📖 展開完整公式卡＆去 Gemini 練算"}</button>
+        </div>
+      ` : "";
+
+      body.innerHTML = `
+        <div style="font-size:13px; color:var(--text-muted); font-weight:700; margin-bottom:10px;">
+          第 ${quizIdx + 1} / ${quizDeck.length} 題 ・ ${item.catLabel}（動腦填完所有空格再核對，刺激記憶超有效！）
+        </div>
+        <div class="quiz-scenario">
+          <div class="quiz-prompt-label">📝 仿真考題情境</div>
+          <p class="quiz-prompt-text">${item.quizScenario}</p>
+          <p class="quiz-ask">✏️ ${item.quizAsk}</p>
+        </div>
+
+        ${scoreBannerHtml}
+
+        <div class="blank-panel">
+          <div class="blank-panel-title">
+            <span>🧩 公式與考場扣分陷阱填空（共 ${totalSlots} 格）</span>
+            ${quizChecked ? `<button class="btn btn-outline btn-sm" id="retryBlankBtn">🔄 重填這題</button>` : ""}
+          </div>
+          ${blanksHtml}
+        </div>
+
+        ${!quizChecked ? `
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button class="btn btn-primary" id="checkBlanksBtn">✅ 送出核對答案</button>
+            <button class="btn btn-outline" id="revealAllBtn">👀 直接看正解</button>
+            <button class="btn btn-outline btn-sm" id="skipQuizBtn">跳下一題 ➔</button>
+          </div>
+        ` : `
+          ${quizShowFull ? `<div style="margin-bottom:14px;">${buildFormulaDetailHTML(item)}</div>` : ""}
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-accent" id="markKnownBtn">✅ 我熟了，下一題</button>
+              <button class="btn btn-warn-outline active" id="markWeakNextBtn">⚠️ 還不熟（收進待加強）並下一題</button>
+            </div>
+            <button class="btn btn-outline btn-sm" id="nextOnlyBtn">直接下一題 ➔</button>
+          </div>
+        `}
+      `;
+
+      body.querySelectorAll(".blank-select").forEach(sel => {
+        sel.addEventListener("change", () => {
+          quizUserAnswers[sel.dataset.slot] = sel.value;
+        });
+      });
+
+      if (!quizChecked) {
+        document.getElementById("checkBlanksBtn").addEventListener("click", () => {
+          const filled = Object.values(quizUserAnswers).filter(Boolean).length;
+          if (filled < totalSlots) {
+            showToast(`還有 ${totalSlots - filled} 個空格沒選喔！先憑直覺猜看看更能加深印象`);
+            return;
+          }
+          quizChecked = true;
+          renderQuiz();
+        });
+        document.getElementById("revealAllBtn").addEventListener("click", () => {
+          quizChecked = true;
+          renderQuiz();
+        });
+        document.getElementById("skipQuizBtn").addEventListener("click", nextQuizCard);
+      } else {
+        document.getElementById("toggleFullCardBtn").addEventListener("click", () => {
+          quizShowFull = !quizShowFull;
+          renderQuiz();
+        });
+        document.getElementById("retryBlankBtn").addEventListener("click", () => {
+          prepareQuizCardState(item);
+          renderQuiz();
+        });
+        if (quizShowFull) attachDetailHandlers(body);
+        document.getElementById("markKnownBtn").addEventListener("click", () => {
+          const pos = weakIds.indexOf(item.id);
+          if (pos >= 0) { weakIds.splice(pos, 1); saveWeakIds(); }
+          showToast("✅ 太棒了！標記為已熟練");
+          nextQuizCard();
+        });
+        document.getElementById("markWeakNextBtn").addEventListener("click", () => {
+          if (!weakIds.includes(item.id)) { weakIds.push(item.id); saveWeakIds(); }
+          showToast("⚠️ 已收進考前待加強清單！");
+          nextQuizCard();
+        });
+        document.getElementById("nextOnlyBtn").addEventListener("click", nextQuizCard);
+      }
+    }
+
+    function nextQuizCard() {
+      if (quizIdx + 1 < quizDeck.length) {
+        quizIdx++;
+        prepareQuizCardState(quizDeck[quizIdx]);
+        renderQuiz();
+      } else {
+        showToast("🎉 12 題空格填空總複習完成！已重新洗牌。");
+        initQuiz(true);
+      }
+    }
+
+    // --- Tab 4: Weak List ---
+    function renderWeakList() {
+      const wrap = document.getElementById("weakListWrap");
+      const detailWrap = document.getElementById("weakDetailWrap");
+      if (!weakIds.length) {
+        wrap.innerHTML = `<div class="empty-box"><div class="big">✨</div>目前沒有標記「待加強」的題型！<br />在診斷樹或考前快閃自測中點選「⚠️ 加入待加強清單」，就會自動彙整在這裡當作考前 10 分鐘急救包。</div>`;
+        detailWrap.innerHTML = "";
+        return;
+      }
+      const items = FORMULAS.filter(f => weakIds.includes(f.id));
+      wrap.innerHTML = `<div class="result-grid">${items.map(f => `
+        <div class="mini-card" data-open-weak="${f.id}">
+          <div>
+            <div style="font-size:12px; color:var(--warn); font-weight:800; margin-bottom:4px;">⚠️ 待加強・${f.catLabel}</div>
+            <h3>${f.title}</h3>
+          </div>
+          <div class="mini-formula">${f.formulas[0]}</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:4px;">
+            <span style="font-size:12px; color:var(--primary); font-weight:700;">點擊展開陷阱詳情</span>
+            <button class="btn btn-outline btn-sm" data-rm-weak="${f.id}">移除</button>
+          </div>
+        </div>
+      `).join("")}</div>`;
+
+      wrap.querySelectorAll("[data-rm-weak]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleWeak(btn.dataset.rmWeak);
+        });
+      });
+      wrap.querySelectorAll("[data-open-weak]").forEach(el => {
+        el.addEventListener("click", () => {
+          const item = FORMULAS.find(f => f.id === el.dataset.openWeak);
+          detailWrap.innerHTML = buildFormulaDetailHTML(item);
+          attachDetailHandlers(detailWrap);
+          detailWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+
+    function refreshAllDynamicViews() {
+      renderTreeResult();
+      renderSearchResults();
+      renderWeakList();
+    }
+
+    // --- Event Bindings ---
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "weak") renderWeakList();
+      });
+    });
+
+    document.getElementById("resetTreeBtn").addEventListener("click", () => {
+      selectedCat = null;
+      selectedFormulaId = null;
+      renderCategories();
+      renderClues();
+      renderTreeResult();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderSearchResults);
+    document.getElementById("clearSearchBtn").addEventListener("click", () => {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("searchDetailWrap").innerHTML = "";
+      renderSearchResults();
+    });
+
+    document.getElementById("quizModeAll").addEventListener("click", () => {
+      quizOnlyWeak = false;
+      document.getElementById("quizModeAll").classList.add("active");
+      document.getElementById("quizModeWeak").classList.remove("active");
+      initQuiz(true);
+    });
+    document.getElementById("quizModeWeak").addEventListener("click", () => {
+      quizOnlyWeak = true;
+      document.getElementById("quizModeWeak").classList.add("active");
+      document.getElementById("quizModeAll").classList.remove("active");
+      initQuiz(true);
+    });
+    document.getElementById("quizShuffleBtn").addEventListener("click", () => {
+      initQuiz(true);
+      showToast("🔀 題卡已重新洗牌！");
+    });
+
+    document.getElementById("clearWeakBtn").addEventListener("click", () => {
+      if (!weakIds.length) return;
+      weakIds = [];
+      saveWeakIds();
+      refreshAllDynamicViews();
+      showToast("已清空待加強清單");
+    });
+
+    document.getElementById("copyWeakPromptBtn").addEventListener("click", () => {
+      if (!weakIds.length) {
+        showToast("請先將至少 1 個不熟的題型加入「待加強清單」喔！");
+        return;
+      }
+      const specs = FORMULAS.filter(f => weakIds.includes(f.id))
+        .map(f => `・${f.title}（${f.formulas[0]}）`).join("\n");
+      const prompt = `我正在做台灣乙勞考前總複習，目前這幾個計算題型最不熟：\n${specs}\n\n請依台灣勞動部法定標準，先從中挑 1 題出包含考場常見單位陷阱的練習題考我，⚠️ 先不要給我答案！等我回傳計算結果後再列出完整推導與逐行批改。`;
+      openGemWithPrompt(prompt, "🤖 弱點總複習特訓指令", false);
+    });
+
+    document.getElementById("openGemTopBtn").addEventListener("click", () => {
+      document.getElementById("modeFullBtn").className = "btn btn-primary btn-sm";
+      document.getElementById("modeLiteBtn").className = "btn btn-outline btn-sm";
+      openGemWithPrompt(EMBEDDED_FULL_GEM_PROMPT, "🤖 乙勞專屬 AI 助教（內嵌指令＋12 大公式庫）", true);
+    });
+
+    document.getElementById("modeFullBtn").addEventListener("click", () => {
+      document.getElementById("modeFullBtn").className = "btn btn-primary btn-sm";
+      document.getElementById("modeLiteBtn").className = "btn btn-outline btn-sm";
+      currentModalPrompt = EMBEDDED_FULL_GEM_PROMPT;
+      document.getElementById("gemModalPrompt").textContent = currentModalPrompt;
+    });
+
+    document.getElementById("modeLiteBtn").addEventListener("click", () => {
+      document.getElementById("modeLiteBtn").className = "btn btn-primary btn-sm";
+      document.getElementById("modeFullBtn").className = "btn btn-outline btn-sm";
+      currentModalPrompt = EMBEDDED_LITE_PROMPT;
+      document.getElementById("gemModalPrompt").textContent = currentModalPrompt;
+    });
+
+    document.getElementById("openMethodBtn").addEventListener("click", () => {
+      document.getElementById("methodModal").classList.add("open");
+    });
+
+    document.getElementById("gemModalCopyGoBtn").addEventListener("click", () => {
+      const targetUrl = CONFIG.gemUrl || "https://gemini.google.com/app";
+      copyText(currentModalPrompt).then(() => {
+        showToast("✅ 已複製完整指令與公式庫！請在開啟的 Gemini 視窗直接貼上");
+        window.open(targetUrl, "_blank", "noopener,noreferrer");
+      });
+    });
+
+    document.getElementById("gemModalCopyBtn").addEventListener("click", () => {
+      copyText(currentModalPrompt).then(() => showToast("✅ 指令已複製！直接貼進 Gemini 就能用"));
+    });
+
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById(btn.dataset.close).classList.remove("open");
+      });
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(bg => {
+      bg.addEventListener("click", (e) => {
+        if (e.target === bg) bg.classList.remove("open");
+      });
+    });
+
+    // Init
+    document.getElementById("schoolBadge").textContent = CONFIG.schoolBadge;
+    saveWeakIds();
+    renderCategories();
+    renderHotChips();
+    renderSearchResults();
+    initQuiz(false);
+    renderWeakList();
+  </script>
+</body>
+</html>
