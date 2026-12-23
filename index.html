@@ -123,8 +123,19 @@
       background: #ffffff;
       color: var(--primary-dark);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 8px 15px;
+      line-height: 1.25;
+      text-align: left;
     }
     .btn-gem:hover { background: #f0f7ff; }
+    .btn-gem-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
     .btn-calc {
       background: #0d9488;
       color: #ffffff;
@@ -134,6 +145,7 @@
       gap: 2px;
       padding: 8px 15px;
       line-height: 1.25;
+      text-align: left;
     }
     .btn-calc:hover { background: #0f766e; }
     .btn-calc-sub {
@@ -145,8 +157,19 @@
       background: rgba(255, 255, 255, 0.15);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.35);
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 8px 15px;
+      line-height: 1.25;
+      text-align: left;
     }
     .btn-ghost:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn-ghost-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      opacity: 0.88;
+    }
     .btn-primary {
       background: var(--primary);
       color: #fff;
@@ -934,7 +957,21 @@
       text-align: center;
       color: var(--text-muted);
       font-size: 12.5px;
-      padding: 12px 16px 32px;
+      padding: 16px 16px 36px;
+    }
+    .author-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 8px;
     }
   </style>
 </head>
@@ -943,20 +980,26 @@
   <header class="hero">
     <div class="container">
       <div class="hero-top">
-        <span class="badge-pill" id="schoolBadge">🛡️ 乙勞證照計算題考前總複習工具</span>
-        <span class="badge-pill">台灣勞動部乙勞法定標準・完整 29 組純公式擴充版</span>
+        <span class="badge-pill" id="schoolBadge">🎓 弘光科技大學 環安系｜乙勞計算題複習工具</span>
+        <span class="badge-pill">台灣勞動部乙勞法定標準・完整 29 組純公式</span>
       </div>
       <h1>乙勞計算題「看關鍵字找公式」互動診斷樹</h1>
       <p>
-        專治「教材分章讀都會、考場打散就忘記要套哪條公式」！點 2 下秒找正確公式、20 張原創圖解與考場陷阱，支援考前「關鍵公式空格填空自測」，並內嵌 <strong>29 組台灣公式庫</strong>一鍵串接 Gemini 走完四步驟練習。
+        專治「課本分章讀都會、考場打散就忘記套哪條公式」！點 2 下秒找正確公式、20 張原創圖解與考場陷阱，支援考前「關鍵公式空格填空自測」，並內建 <strong>29 組台灣公式庫</strong>，一鍵複製指令就能讓 Gemini 幫你講解步驟與出類似題。
       </p>
       <div class="hero-actions">
-        <button class="btn btn-gem" id="openGemTopBtn">🤖 一鍵取得「乙勞專屬 AI 助教指令＋完整 29 組公式庫」➔ 前往 Gemini</button>
+        <button class="btn btn-gem" id="openGemTopBtn">
+          <span>🤖 一鍵複製：AI 解題＋出類似題指令</span>
+          <span class="btn-gem-sub">貼到 Gemini 拍照看詳解，再改數字出題練習</span>
+        </button>
         <a class="btn btn-calc" href="https://bcetsys-c.isha.org.tw/forProject/calculator_2021/index.html" target="_blank" rel="noopener noreferrer">
           <span>🧮 乙勞計算機</span>
           <span class="btn-calc-sub">模擬真實乙勞測驗時使用的計算機</span>
         </a>
-        <button class="btn btn-ghost" id="openMethodBtn">📖 搭配 AI 四步驟學習法</button>
+        <button class="btn btn-ghost" id="openMethodBtn">
+          <span>📖 這個工具怎麼用？</span>
+          <span class="btn-ghost-sub">30 秒看懂操作與功能說明</span>
+        </button>
       </div>
     </div>
   </header>
@@ -1026,7 +1069,7 @@
         <div class="step-header">
           <h2 class="step-title" style="margin:0;">⚠️ 考前 10 分鐘急救包（我的待加強題型）</h2>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-accent btn-sm" id="copyWeakPromptBtn">🤖 打包弱點去 Gemini 出題特訓</button>
+            <button class="btn btn-accent btn-sm" id="copyWeakPromptBtn">🤖 複製弱點讓 AI 出類似題</button>
             <button class="btn btn-primary btn-sm" id="copyWeakSyncBtn">🔗 複製跨裝置同步連結</button>
             <button class="btn btn-warn-outline btn-sm" id="printWeakBtn">🖨️ 列印 A4 考前急救小抄</button>
             <button class="btn btn-outline btn-sm" id="clearWeakBtn">清空清單</button>
@@ -1039,7 +1082,8 @@
   </main>
 
   <footer>
-    專注於看題找公式、單位陷阱防呆與考前自測，計算請搭配計算機親手演練｜台灣職業安全衛生管理乙級（乙勞）備考輔助
+    <div class="author-credit">🎓 製作者：弘光科技大學 環安系三丙 陳仕旻</div>
+    <div>台灣職業安全衛生管理乙級（乙勞）計算題備考輔助工具｜僅收錄公開台灣法定公式與原創圖解，計算請搭配計算機親手演練</div>
   </footer>
 
   <!-- Toast -->
@@ -1049,13 +1093,17 @@
   <div class="modal-backdrop" id="methodModal">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
-        <h3 style="margin:0;">📖 乙勞計算題｜AI 四步驟實戰學習法</h3>
+        <h3 style="margin:0;">📖 這個工具怎麼用？（操作說明）</h3>
         <button class="btn btn-outline btn-sm" data-close="methodModal">關閉</button>
       </div>
-      <div class="modal-step"><strong>Step 1｜拍照要詳解：</strong>將教材原題（含公式與原題正解）拍清楚傳給「乙勞專屬 Gemini Gem」，請它依台灣法規逐步列出公式與單位換算。</div>
-      <div class="modal-step"><strong>Step 2｜改數字出類題：</strong>看懂後回覆「<strong>1</strong>」，讓 Gem 維持同一公式改掉數值重新出題（強制先不給答案）。</div>
-      <div class="modal-step"><strong>Step 3｜獨立親手演算：</strong>打開「<a href="https://bcetsys-c.isha.org.tw/forProject/calculator_2021/index.html" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700;">乙勞計算機（模擬真實乙勞測驗時使用的計算機）</a>」，自己按鍵獨立算出答案、熟悉考場手感。</div>
-      <div class="modal-step"><strong>Step 4｜逐行核對＋驗算：</strong>回傳答案讓 Gem 列出完整推導步驟抓錯，並確認公式與單位一致後自己驗算，不盲信 AI。</div>
+      <p style="font-size:13.5px; color:var(--text-muted); margin:0 0 12px;">
+        免安裝、免申請帳號，打開網頁就能直接複習。以下是主要功能的用法：
+      </p>
+      <div class="modal-step"><strong>🧭 1. 不知道要套哪條公式 ➔ 用「互動診斷樹」或「關鍵字快搜」</strong><br />依題目情境點 2 下，或直接輸入題目裡的關鍵字與常數（例如 1.033、24.45、遮光幅），馬上找到台灣法定公式、圖解（點圖可放大）與考場常見扣分陷阱。</div>
+      <div class="modal-step"><strong>🤖 2. 題目看不懂、想多練類似題 ➔ 點「一鍵複製：AI 解題＋出類似題指令」</strong><br />點按鈕一鍵複製寫好的指令並貼到免費版 Gemini，再拍下題目照片，AI 就會照台灣法規一步步講解單位換算；看懂後還能叫它改掉數字出類似題給你練，算完再逐行幫你對答案。</div>
+      <div class="modal-step"><strong>🧠 3. 考前想測自己背熟沒 ➔ 切到「考前快閃自測」</strong><br />把公式最常搞混的地方做成空格填空題，可挑選特定單元專攻，送出後立刻紅綠批改並統計已掌握進度與正確率。</div>
+      <div class="modal-step"><strong>⚠️ 4. 常忘記的公式 ➔ 收進「待加強清單」</strong><br />不熟的公式點右上角「加入待加強」，考前可以一鍵讓 AI 專出這些弱點的類似題、複製連結同步到手機繼續看，或直接列印成 A4 考前急救小抄。</div>
+      <div class="modal-step"><strong>🧮 5. 需要邊看邊按計算機 ➔ 點上方「乙勞計算機」</strong><br />可直接開啟「<a href="https://bcetsys-c.isha.org.tw/forProject/calculator_2021/index.html" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700;">乙勞模擬計算機</a>」，看懂公式後立刻親手演算練手感。</div>
     </div>
   </div>
 
@@ -1063,15 +1111,15 @@
   <div class="modal-backdrop" id="gemModal">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
-        <h3 style="margin:0;" id="gemModalTitle">🤖 乙勞計算題專屬 AI 助教（免設定・貼上即用）</h3>
+        <h3 style="margin:0;" id="gemModalTitle">🤖 一鍵複製：AI 解題＋出類似題指令</h3>
         <button class="btn btn-outline btn-sm" data-close="gemModal">關閉</button>
       </div>
       <p style="font-size:13.5px; color:var(--text-muted); margin:0 0 10px;" id="gemModalDesc">
-        已將「四步驟防呆系統指令」與「台灣完整 29 組法定公式知識庫」完整內嵌！不用額外匯入檔案，按下方按鈕<strong>複製並跳轉 Gemini 網頁版</strong>，進對話框按貼上（Ctrl+V / 長按貼上）再附上題目照片就能直接開跑：
+        已打包「台灣 29 組法定公式」與「請 AI 逐步解說＋出類似題」的提示詞！按下方按鈕<strong>複製並開啟 Gemini</strong>，貼進對話框再附上題目照片即可開始：
       </p>
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;" id="gemModalTabs">
-        <button class="btn btn-primary btn-sm" id="modeFullBtn">📦 完整版（四步驟指令＋完整 29 組台灣公式庫）</button>
-        <button class="btn btn-outline btn-sm" id="modeLiteBtn">⚡ 精簡版（僅四步驟拍題提示詞）</button>
+        <button class="btn btn-primary btn-sm" id="modeFullBtn">📦 完整版（含 29 組台灣公式，防 AI 套錯標準）</button>
+        <button class="btn btn-outline btn-sm" id="modeLiteBtn">⚡ 簡短版（只複製解題＋出類似題指令）</button>
       </div>
       <div class="hidden" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;" id="gemDiffTabs">
         <button class="btn btn-primary btn-sm" id="diffTrapBtn">🔥 考場陷阱題（含單位換算陷阱）</button>
@@ -1079,11 +1127,11 @@
       </div>
       <div class="prompt-pre" id="gemModalPrompt" style="max-height:300px; overflow-y:auto;"></div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
-        <button class="btn btn-primary" id="gemModalCopyBtn">📋 步驟 1：複製指令</button>
-        <a class="btn btn-accent" id="gemModalCopyGoBtn" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">🚀 複製並開啟 Gemini 網頁版</a>
+        <button class="btn btn-primary" id="gemModalCopyBtn">📋 只複製指令</button>
+        <a class="btn btn-accent" id="gemModalCopyGoBtn" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">🚀 複製並開啟 Gemini 貼上</a>
       </div>
       <p style="font-size:12px; color:var(--text-muted); margin:10px 0 0;">
-        💡 手機小提醒：若使用 LINE／IG 內建瀏覽器打不開，建議點右上角「以預設瀏覽器開啟（Chrome／Safari）」，或先點「步驟 1：複製指令」再手動開啟 Gemini App 貼上。
+        💡 手機小提醒：若使用 LINE／IG 內建瀏覽器打不開，建議點右上角「以預設瀏覽器開啟（Chrome／Safari）」，或先點「只複製指令」再手動打開 Gemini App 貼上。
       </p>
     </div>
   </div>
@@ -1114,7 +1162,7 @@
     const CONFIG = {
       gemUrl: "",
       calcUrl: "https://bcetsys-c.isha.org.tw/forProject/calculator_2021/index.html",
-      schoolBadge: "🛡️ 乙勞證照計算題考前總複習工具"
+      schoolBadge: "🎓 弘光科技大學 環安系｜乙勞計算題複習工具"
     };
 
     const CATEGORIES = [
@@ -4275,7 +4323,7 @@
     function openGemWithPrompt(promptText, titleText, showModeSwitch = false, practiceCtx = null) {
       currentModalPrompt = promptText;
       currentPracticeContext = practiceCtx;
-      document.getElementById("gemModalTitle").textContent = titleText || "🤖 乙勞計算題專屬 AI 助教（免設定・貼上即用）";
+      document.getElementById("gemModalTitle").textContent = titleText || "🤖 一鍵複製：AI 解題＋出類似題指令";
       document.getElementById("gemModalPrompt").textContent = promptText;
       document.getElementById("gemModalTabs").classList.toggle("hidden", !showModeSwitch);
       const diffTabs = document.getElementById("gemDiffTabs");
@@ -4286,8 +4334,8 @@
         document.getElementById("diffBasicBtn").className = !isTrap ? "btn btn-accent btn-sm" : "btn btn-outline btn-sm";
       }
       document.getElementById("gemModalDesc").innerHTML = showModeSwitch
-        ? "已將「四步驟防呆系統指令」與「台灣完整 29 組法定公式知識庫」完整內嵌！不用額外匯入檔案，按下方按鈕<strong>一鍵複製並前往 Gemini 網頁版</strong>，貼上（Ctrl+V / 長按貼上）再附上題目照片就能直接開跑："
-        : "已將這個題型的<strong>台灣法定公式與防錯規則</strong>打包成專屬練習指令（可切換「🔥 考場陷阱題」或「🌱 基礎暖身題」），按下方按鈕<strong>複製並前往 Gemini 網頁版</strong>貼上即可直接出題：";
+        ? "已打包「台灣 29 組法定公式」與「請 AI 逐步解說＋出類似題」的提示詞！按下方按鈕<strong>複製並開啟 Gemini</strong>，貼進對話框再附上題目照片即可開始："
+        : "已將這個題型的<strong>台灣法定公式與防錯規則</strong>打包成出題指令（可切換「🔥 考場陷阱題」或「🌱 基礎暖身題」），按下方按鈕<strong>複製並開啟 Gemini</strong>貼上即可開始練題：";
       document.getElementById("gemModal").classList.add("open");
     }
 
@@ -4351,10 +4399,10 @@
           <div class="mnemonic-bar">💡 ${item.mnemonic}</div>
 
           <div class="detail-footer">
-            <span style="font-size:13px; color:var(--text-muted);">看懂公式了嗎？找 Gemini 出題並搭配考場計算機親手練手感：</span>
+            <span style="font-size:13px; color:var(--text-muted);">看懂公式了嗎？找 AI 出類似題並搭配計算機親手演練：</span>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <a class="btn btn-outline btn-sm" href="${CONFIG.calcUrl}" target="_blank" rel="noopener noreferrer" title="模擬真實乙勞測驗時使用的計算機">🧮 乙勞計算機（模擬真實測驗）</a>
-              <button class="btn btn-accent btn-sm" data-practice-id="${item.id}">🤖 用這題型去 Gemini 出題練習</button>
+              <button class="btn btn-accent btn-sm" data-practice-id="${item.id}">🤖 複製這題型讓 AI 出類似題</button>
             </div>
           </div>
         </article>
@@ -4854,8 +4902,8 @@
       const sheet = document.getElementById("printSheet");
       sheet.innerHTML = `
         <div class="print-header">
-          <h2>台灣乙勞計算題｜我的考前待加強急救小抄</h2>
-          <span>共 ${items.length} 組重點公式（僅含台灣法定公式與陷阱）</span>
+          <h2>台灣乙勞計算題｜考前待加強急救小抄</h2>
+          <span>共 ${items.length} 組重點公式｜製作者：弘光科技大學 環安系三丙 陳仕旻</span>
         </div>
         ${items.map((f, idx) => `
           <div class="print-card">
@@ -4891,7 +4939,7 @@
     document.getElementById("openGemTopBtn").addEventListener("click", () => {
       document.getElementById("modeFullBtn").className = "btn btn-primary btn-sm";
       document.getElementById("modeLiteBtn").className = "btn btn-outline btn-sm";
-      openGemWithPrompt(EMBEDDED_FULL_GEM_PROMPT, "🤖 乙勞專屬 AI 助教（內嵌指令＋完整 29 組公式庫）", true);
+      openGemWithPrompt(EMBEDDED_FULL_GEM_PROMPT, "🤖 一鍵複製：AI 解題＋出類似題指令（含 29 組公式）", true);
     });
 
     document.getElementById("modeFullBtn").addEventListener("click", () => {
