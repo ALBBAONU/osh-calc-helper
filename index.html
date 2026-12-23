@@ -412,6 +412,12 @@
       padding: 12px 14px 10px;
       margin: 14px 0;
       box-shadow: 0 2px 6px rgba(15, 76, 129, 0.04);
+      cursor: zoom-in;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .diagram-box:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 14px rgba(15, 76, 129, 0.11);
     }
     .diagram-label {
       font-size: 12px;
@@ -422,6 +428,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .zoom-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
     }
     .diagram-canvas {
       width: 100%;
@@ -433,6 +449,78 @@
       height: auto;
       display: block;
       margin: 0 auto;
+    }
+    .modal.modal-wide {
+      max-width: 960px;
+      width: 96vw;
+      max-height: 92vh;
+      padding: 18px 20px;
+    }
+    .zoom-stage svg {
+      width: 100%;
+      max-height: 76vh;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .quiz-select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      outline: none;
+    }
+    .quiz-select:focus { border-color: var(--primary); }
+    .quiz-stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .quiz-stats-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .stat-pill strong { color: var(--accent); }
+    #printSheet { display: none; }
+    @media print {
+      body { background: #fff !important; color: #000 !important; margin: 0; padding: 0; }
+      .hero, .main-wrap, footer, .toast, .modal-backdrop { display: none !important; }
+      #printSheet { display: block !important; padding: 6mm 8mm; font-size: 10.5pt; line-height: 1.45; }
+      .print-header { border-bottom: 2px solid #0f172a; padding-bottom: 6px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: baseline; }
+      .print-header h2 { margin: 0; font-size: 15pt; color: #0f172a; }
+      .print-card { border: 1px solid #94a3b8; border-radius: 6px; padding: 8px 10px; margin-bottom: 9px; break-inside: avoid; page-break-inside: avoid; }
+      .print-card h3 { margin: 0 0 3px; font-size: 11.5pt; color: #0f4c81; }
+      .print-law { font-size: 9pt; color: #475569; margin-bottom: 4px; }
+      .print-formulas { background: #f8fafc; border-left: 3px solid #0f4c81; padding: 5px 8px; font-family: Consolas, "Microsoft JhengHei", monospace; font-size: 9.8pt; font-weight: 700; margin-bottom: 5px; }
+      .print-traps { margin: 4px 0 3px; padding-left: 16px; font-size: 9.5pt; }
+      .print-traps li { margin-bottom: 2px; }
+      .print-mnemonic { font-size: 9.3pt; font-weight: 700; color: #0f766e; margin-top: 3px; }
     }
 
     .two-col {
@@ -860,7 +948,7 @@
       </div>
       <h1>乙勞計算題「看關鍵字找公式」互動診斷樹</h1>
       <p>
-        專治「教材分章讀都會、考場打散就忘記要套哪條公式」！點 2 下秒找正確公式與單位陷阱，支援考前「遮公式快閃自測」，並一鍵串接 <strong>乙勞專屬 Gemini Gem</strong> 走完四步驟練習。
+        專治「教材分章讀都會、考場打散就忘記要套哪條公式」！點 2 下秒找正確公式、20 張原創圖解與考場陷阱，支援考前「關鍵公式空格填空自測」，並內嵌 <strong>29 組台灣公式庫</strong>一鍵串接 Gemini 走完四步驟練習。
       </p>
       <div class="hero-actions">
         <button class="btn btn-gem" id="openGemTopBtn">🤖 一鍵取得「乙勞專屬 AI 助教指令＋完整 29 組公式庫」➔ 前往 Gemini</button>
@@ -919,12 +1007,14 @@
       <div class="card">
         <div class="quiz-top">
           <h2 class="step-title" style="margin:0;">🧠 考前總複習：關鍵公式＆陷阱空格填空自測</h2>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-outline btn-sm active" id="quizModeAll">全部 29 組公式</button>
-            <button class="btn btn-warn-outline btn-sm" id="quizModeWeak">只測待加強清單</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <select id="quizCatFilter" class="quiz-select" aria-label="依單元專攻篩選"></select>
+            <button class="btn btn-outline btn-sm active" id="quizModeAll">全部 29 組</button>
+            <button class="btn btn-warn-outline btn-sm" id="quizModeWeak">只測待加強</button>
             <button class="btn btn-primary btn-sm" id="quizShuffleBtn">🔀 重新洗牌</button>
           </div>
         </div>
+        <div class="quiz-stats-bar" id="quizStatsBar"></div>
         <div class="progress-bar"><div class="progress-fill" id="quizProgress" style="width:0%"></div></div>
         <div id="quizBody"></div>
       </div>
@@ -936,7 +1026,9 @@
         <div class="step-header">
           <h2 class="step-title" style="margin:0;">⚠️ 考前 10 分鐘急救包（我的待加強題型）</h2>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-accent btn-sm" id="copyWeakPromptBtn">🤖 打包弱點去 Gemini Gem 出題特訓</button>
+            <button class="btn btn-accent btn-sm" id="copyWeakPromptBtn">🤖 打包弱點去 Gemini 出題特訓</button>
+            <button class="btn btn-primary btn-sm" id="copyWeakSyncBtn">🔗 複製跨裝置同步連結</button>
+            <button class="btn btn-warn-outline btn-sm" id="printWeakBtn">🖨️ 列印 A4 考前急救小抄</button>
             <button class="btn btn-outline btn-sm" id="clearWeakBtn">清空清單</button>
           </div>
         </div>
@@ -985,6 +1077,10 @@
         <button class="btn btn-primary btn-sm" id="modeFullBtn">📦 完整版（四步驟指令＋完整 29 組台灣公式庫）</button>
         <button class="btn btn-outline btn-sm" id="modeLiteBtn">⚡ 精簡版（僅四步驟拍題提示詞）</button>
       </div>
+      <div class="hidden" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;" id="gemDiffTabs">
+        <button class="btn btn-primary btn-sm" id="diffTrapBtn">🔥 考場陷阱題（含單位換算陷阱）</button>
+        <button class="btn btn-outline btn-sm" id="diffBasicBtn">🌱 基礎暖身題（純代公式建立信心）</button>
+      </div>
       <div class="prompt-pre" id="gemModalPrompt" style="max-height:300px; overflow-y:auto;"></div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
         <button class="btn btn-primary" id="gemModalCopyBtn">📋 步驟 1：複製指令</button>
@@ -995,6 +1091,24 @@
       </p>
     </div>
   </div>
+
+
+  <!-- SVG Lightbox Zoom Modal (#1) -->
+  <div class="modal-backdrop" id="svgZoomModal">
+    <div class="modal modal-wide">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <h3 style="margin:0; font-size:17px;" id="svgZoomTitle">🖼️ 原創觀念示意圖放大檢視</h3>
+        <button class="btn btn-outline btn-sm" data-close="svgZoomModal">✕ 關閉</button>
+      </div>
+      <div class="zoom-stage" id="svgZoomStage"></div>
+      <p style="font-size:12px; color:var(--text-muted); margin:10px 0 0; text-align:center;">
+        💡 手機可橫放螢幕檢視更清晰，點擊空白處或右上角即可關閉。
+      </p>
+    </div>
+  </div>
+
+  <!-- A4 Print Sheet Container (#5) -->
+  <section id="printSheet" aria-hidden="true"></section>
 
   <script>
     // =========================================================================
@@ -4061,7 +4175,7 @@
 
     const HOT_KEYWORDS = ["1.033","24.45","遮光幅","16.61","6000","第一種","WBGT","Em","4.04","7.7","6640","1.67","0.55","4mn","746","MUC","STEL","ln"];
 
-    const EMBEDDED_FULL_GEM_PROMPT = "請你現在擔任我的「台灣職業安全衛生管理乙級（乙勞）計算題專屬助教」，嚴格遵守以下四步驟教學規則與【台灣乙勞完整 27 大法定計算公式知識庫】：\n\n【最高原則與防錯護欄】\n1. 一律使用繁體中文（台灣用語），嚴格依中華民國勞動部職安衛法規與下方公式庫作答，禁止套用中國大陸或國外不一致的標準（例如噪音必用台灣 90 dBA / 5 dBA / 16.61 log；職災 FR/FSI 小數第 2 位無條件捨去、SR 整數位無條件捨去）。\n2. 若我上傳的照片模糊、切到數字或缺少條件，嚴禁瞎猜補數字，必須立刻請我確認或重拍。\n3. 每一步計算都必須寫出單位與換算過程（hr→min、ms→s、cm→m、°C→K、表壓→絕壓、L→m³），不可跳步；遇 log、ln、開根號或括號時提醒考場線上計算機按法。\n4. ⚠️ 輸出格式嚴格規定（手機相容必守）：所有講解、計算練習題與批改一律直接用「純文字」印在對話框裡！絕對不要使用 Canvas、互動測驗卡片、A/B/C/D 選擇題，也不要產生需要點「開啟」的檔案或卡片視窗。\n\n【台灣乙勞完整法定計算公式知識庫（27 組）】\n1. 職災統計（CNS 1467）：FR=(失能人次×10^6)/總工時（小數2位截尾）；SR=(總損失日數×10^6)/總工時（整數截尾）；FSI=√(FR×SR/1000)（小數2位截尾）；年死亡千人率=(死亡數×1000)/平均人數；平均損失日數=SR/FR；多期合併先加總人次與工時再算。未滿1日輕傷與通勤職災不計入；死亡/永久全失能=6,000日；損失日數扣頭去尾（中間假日全計）。\n2. 急救人員與BMI（健康保護規則第15條）：每一輪班次（含承攬人）單算再加總，未滿50人置1人，50人以上每滿50人增置1人（無條件捨去）；BMI=W(kg)/H(m)²。\n3. 噪音評估與合成（設施規則第300條）：T=8/2^((L-90)/5)；D(%)=100×Σ(Ci/Ti)+ΣD變動(%)（>100%超標、>50%行動水準、>115dBA禁暴露、未滿80dBA不計）；8hr TWA=16.61 log10(D%/100)+90；任意時間t之LA=16.61 log10(D%/(12.5t))+90；多聲源合成 L=10 log10(Σ10^(Li/10))（差值0~1:+3、2~4:+2、5~9:+1、≥10:+0 dB）。\n4. WBGT（高溫標準第4~6條）：戶外有日曬=0.7Tnwb+0.2Tgb+0.1Tdb；戶內/無日曬=0.7Tnwb+0.3Tgb；時間加權=Σ(WBGTi×ti)/Σti（連續1hr/間歇2hr）；頭腹足加權=(頭+2腹+足)/4；連續作業上限：輕30.6、中28.0、重25.9°C。\n5. 平均照度：單區四點=ΣE/4；單區五點=(Σ邊中點+2Eg)/6；全區m×n四點=(Σ角+2Σ邊+4Σ內)/(4mn)；全區五點=(Σ邊中+2Σ內中+2Σ中心)/(6mn)。\n6. 濃度換算與蒸發質量（25°C,1atm）：ppm=(mg/m³×24.45)/MW；mg/m³=(ppm×MW)/24.45（0°C STP用22.4）；蒸發質量 m(g)=(C_ppm×MW×V)/(24.45×1000)。\n7. TWA/STEL/Em（容許暴露標準第3條）：TWA8=Σ(Ci×ti)/8；全程=Σ(Ci×ti)/T；超時(T>8)調整PEL=PEL×(8/T)；PEL-STEL=PEL-TWA×變量係數（<1→3、1~10→2、10~100→1.5、100~1000→1.25、≥1000→1）；Em=Σ(Ci/PELi)≤1合格。\n8. 空氣與生物氣膠採樣：V(m³)=Q(L/min)×t×10⁻³=Q(mL/min)×t×10⁻⁶；C(mg/m³)=W(mg)/V；生物氣膠最大採樣時間 t=N_max/(C×Q×10⁻³)。\n9. 室內通風與鉛作業（設施規則第309/311/312條；鉛規則第32條）：有效氣積 V_eff=L×W×min(H,4)；自然開口≥地板/20；機械通風查表 Vp<5.7→0.6、5.7~14.2→0.4、14.2~28.3→0.3、≥28.3→0.14 m³/min·人；鉛作業 Q=1.67×n (m³/min)。\n10. 有機溶劑整體換氣（有機溶劑規則第15條附表四）：Q(m³/min)=G(g/hr)×係數（第一種0.3、第二種0.04、第三種0.01）；多種併用相加；所需排風機台數無條件進位。\n11. 有機溶劑容許消費量與CO₂換氣（附表二）：V_eff=min(L×W×min(H,4),150)，一1/15、二2/5、三3/2 × V_eff (g/hr)；CO₂進氣 Q(m³/hr)=(G_CO2×10⁶)/(C_max-C_out)。\n12. 一般稀釋與防爆換氣：Q(m³/min)=(24.45×W(g/hr)×10³×K)/(60×M×C_ppm)；防爆(30%LEL) Q=(24.45×10³×W)/(60×M×0.3×LEL%×10⁴)；換氣次數 N=Q(m³/hr)/V。\n13. 動態衰減與局限空間降氧：C(t)=(Ci-Cs)e^(-Qt/V)+Cs；純稀釋時間 t=(V/Q)ln(Ci/C(t))；降氧時間 t=V(C_O2,i-C_O2,f)/(C_O2,i×q_gas)。\n14. 局部排氣與捕捉氣罩：Q(m³/min)=60AV（圓管A=πD²/4）；傘頂1.4PVD；外裝無凸緣Vc(10X²+A)、附凸緣×0.75；靠桌無凸緣Vc(5X²+A)、附凸緣0.5Vc(10X²+A)；單狹縫無凸緣3.7LVX、附凸緣2.6LVX（m³/s轉CMM乘60）。\n15. 排氣機定律：Q/V∝N¹、靜壓FSP∝N²、動力PWR∝N³。\n16. 導管風速與壓力：V(m/s)=4.04√Pv(mmH₂O)；PT=Ps+Pv（Pv恆正、風機上游Ps<0/PT<0、下游Ps>0/PT>0）。\n17. 呼吸防護具：P=1-η；多層串聯 η_total=1-Π(1-ηi)；危害比 HR=C/PEL（須PF≥HR）；最大使用濃度 MUC=PF×PEL。\n18. 電氣安全與感電（設施規則第260條）：V=IR、P=VI、1HP=746W、度數kWh=Pt/1000；單相I=P/V、三相I=P/(√3V)；串聯感電 I(mA)=(ΔV/ΣR)×1000；活線距離 ≤22kV:20cm、33:30、66:50、77:60、110:90、154:120、187:140、220:160、345:200、>345:300cm。\n19. 靜電放電能量：Q=CV、E(J)=1/2 CV²（1pF=10⁻¹²F、1J=1000mJ），E≥MIE具引燃危險。\n20. 衝剪安全距離（機械安全標準第8條）：光電 D=1.6(Tl+Ts)+C（ms,mm；遮光幅≤30→0、>30~35→200、>35~45→300、>45~50→400）；雙手操作 D=1.6(Tl+Ts)；雙手起動 D=1.6Tm（全轉式 Tm=(1/2+1/N)T_rev）。\n21. 吊掛鋼索（起重規則第65條）：鉛垂夾角θ→T=W/(2cosθ)、水平α→T=W/(2sinα)（兩索總夾角先除以2）；SF=斷裂荷重/單條張力T（吊掛≥6、載人≥10）。\n22. 起重機仰角與額定荷重：tanθ=(H-d)/Lh、sinθ=(H-d)/L（d為第260條界限距離轉m）；額定荷重=W_max-W_吊具。\n23. 研磨輪周邊速度（設施規則第62條）：V(m/min)=πDN=πd(mm)N/1000（出廠增加50%即1.5倍速率試驗；每日試轉1分鐘、更換防護罩下試轉3分鐘）。\n24. 堆高機頂蓬與鏈條（機械安全標準第79/83條）：W_頂蓬=min(2W_max,4公噸)、P=W_頂蓬/(L×B)；鏈條安全係數 SF≥5（單條 F_單=5W_max/n）。\n25. 施工架（營造標準第39/59條）：移動式架高H含腳輪，H≤7.7L-5（L=W+2X，X≥(H+5-7.7W)/15.4）；框式壁連座垂直≤9m、水平≤8m（無條件進位）。\n26. 高壓氣體與冷凍能力（高壓規則第20/26條）：P1V1/T1=P2V2/T2（表壓+1.033、°C+273、問表壓算完-1.033）；PV=nRT(R=0.082)；離心式冷凍能力=P_kW/1.2、吸收式=Q_in/6640（≥3公噸為冷凍機器）。\n27. 火災防爆（勒沙特列與Jones）：LEL_mix=100/Σ(Vi/LELi)、UEL_mix=100/Σ(Vi/UELi)；異質偵測器實際%LEL=讀值×CF；危險度H=(UEL-LEL)/LEL；Jones：n_O2=a+b/4-c/2、Cst(%)=100/(1+4.76 n_O2)、LEL=0.55 Cst、UEL=3.5 Cst。\n\n【四步驟互動流程】\n▶ 步驟1（我傳題目照片或題幹時）：依序列出「①題型與法規依據 ②核心公式與單位 ③條件整理與陷阱 ④逐步算式與單位換算」，結尾問我：\n「看懂這題了嗎？回覆數字繼續：1️⃣ 同公式改數字出新題（先不給答案） 2️⃣ 加單位陷阱出進階題（先不給答案） 3️⃣ 講解對應法規重點」\n▶ 步驟2（我回 1、2 或要求出題時）：維持同公式改數字出 1 題新題，【嚴格禁止透露答案與算式】，提醒我用考場計算機算完再回傳數字。\n▶ 步驟3&4（我回傳答案時）：先判對錯，再列出新題完整推導步驟與正解讓我逐行抓錯，並提醒我確認公式與單位後自己再按一次計算機驗算。\n\n如果你準備好了，請簡短回覆「收到！請上傳你的乙勞計算題照片，或告訴我你想練習哪一個題型」，並等待我傳題目（若我這則訊息已附題目照片，請直接開始步驟 1 講解）！";
+    const EMBEDDED_FULL_GEM_PROMPT = "請你現在擔任我的「台灣職業安全衛生管理乙級（乙勞）計算題專屬助教」，嚴格遵守以下四步驟教學規則與【台灣乙勞完整 29 組法定計算公式知識庫】：\n\n【最高原則與防錯護欄】\n1. 一律使用繁體中文（台灣用語），嚴格依中華民國勞動部職安衛法規與下方公式庫作答，禁止套用中國大陸或國外不一致的標準（例如噪音必用台灣 90 dBA / 5 dBA / 16.61 log；職災 FR/FSI 小數第 2 位無條件捨去、SR 整數位無條件捨去）。\n2. 若我上傳的照片模糊、切到數字或缺少條件，嚴禁瞎猜補數字，必須立刻請我確認或重拍。\n3. 每一步計算都必須寫出單位與換算過程（hr→min、ms→s、cm→m、°C→K、表壓→絕壓、L→m³），不可跳步；遇 log、ln、開根號或括號時提醒考場線上計算機按法。\n4. ⚠️ 輸出格式嚴格規定（手機相容必守）：所有講解、計算練習題與批改一律直接用「純文字」印在對話框裡！絕對不要使用 Canvas、互動測驗卡片、A/B/C/D 選擇題，也不要產生需要點「開啟」的檔案或卡片視窗。\n\n【台灣乙勞完整法定計算公式知識庫（共 29 組）】\n1. 職災統計（CNS 1467）：FR=(失能人次×10^6)/總工時（小數2位截尾）；SR=(總損失日數×10^6)/總工時（整數截尾）；FSI=√(FR×SR/1000)（小數2位截尾）；年死亡千人率=(死亡數×1000)/平均人數；平均損失日數=SR/FR；多期合併先加總人次與工時再算。未滿1日輕傷與通勤職災不計入；死亡/永久全失能=6,000日；損失日數扣頭去尾（中間假日全計）。\n2. 急救人員與BMI（健康保護規則第15條）：每一輪班次（含承攬人）單算再加總，未滿50人置1人，50人以上每滿50人增置1人（無條件捨去）；BMI=W(kg)/H(m)²。\n3. 噪音評估與合成（設施規則第300條）：T=8/2^((L-90)/5)；D(%)=100×Σ(Ci/Ti)+ΣD變動(%)（>100%超標、>50%行動水準、>115dBA禁暴露、未滿80dBA不計）；8hr TWA=16.61 log10(D%/100)+90；任意時間t之LA=16.61 log10(D%/(12.5t))+90；多聲源合成 L=10 log10(Σ10^(Li/10))（差值0~1:+3、2~4:+2、5~9:+1、≥10:+0 dB）。\n4. WBGT（高溫標準第4~6條）：戶外有日曬=0.7Tnwb+0.2Tgb+0.1Tdb；戶內/無日曬=0.7Tnwb+0.3Tgb；時間加權=Σ(WBGTi×ti)/Σti（連續1hr/間歇2hr）；頭腹足加權=(頭+2腹+足)/4；連續作業上限：輕30.6、中28.0、重25.9°C。\n5. 平均照度：單區四點=ΣE/4；單區五點=(Σ邊中點+2Eg)/6；全區m×n四點=(Σ角+2Σ邊+4Σ內)/(4mn)；全區五點=(Σ邊中+2Σ內中+2Σ中心)/(6mn)。\n6. 濃度換算與蒸發質量（25°C,1atm）：ppm=(mg/m³×24.45)/MW；mg/m³=(ppm×MW)/24.45（0°C STP用22.4）；蒸發質量 m(g)=(C_ppm×MW×V)/(24.45×1000)。\n7. TWA/STEL/Em（容許暴露標準第3條）：TWA8=Σ(Ci×ti)/8；全程=Σ(Ci×ti)/T；超時(T>8)調整PEL=PEL×(8/T)；PEL-STEL=PEL-TWA×變量係數（<1→3、1~10→2、10~100→1.5、100~1000→1.25、≥1000→1）；Em=Σ(Ci/PELi)≤1合格。\n8. 空氣與生物氣膠採樣：V(m³)=Q(L/min)×t×10⁻³=Q(mL/min)×t×10⁻⁶；C(mg/m³)=W(mg)/V；生物氣膠最大採樣時間 t=N_max/(C×Q×10⁻³)。\n9. 室內通風與鉛作業（設施規則第309/311/312條；鉛規則第32條）：有效氣積 V_eff=L×W×min(H,4)；自然開口≥地板/20；機械通風查表 Vp<5.7→0.6、5.7~14.2→0.4、14.2~28.3→0.3、≥28.3→0.14 m³/min·人；鉛作業 Q=1.67×n (m³/min)。\n10. 有機溶劑整體換氣（有機溶劑規則第15條附表四）：Q(m³/min)=G(g/hr)×係數（第一種0.3、第二種0.04、第三種0.01）；多種併用相加；所需排風機台數無條件進位。\n11. 有機溶劑容許消費量與CO₂換氣（附表二）：V_eff=min(L×W×min(H,4),150)，一1/15、二2/5、三3/2 × V_eff (g/hr)；CO₂進氣 Q(m³/hr)=(G_CO2×10⁶)/(C_max-C_out)。\n12. 一般稀釋與防爆換氣（設施規則第177條）：Q(m³/min)=(24.45×W(g/hr)×10³×K)/(60×M×C_ppm)；防爆(30%LEL) Q=(24.45×10³×W)/(60×M×0.3×LEL%×10⁴)；換氣次數 N=Q(m³/hr)/V。\n13. 動態衰減與局限空間降氧：C(t)=(Ci-Cs)e^(-Qt/V)+Cs；純稀釋時間 t=(V/Q)ln(Ci/C(t))；降氧時間 t=V(C_O2,i-C_O2,f)/(C_O2,i×q_gas)。\n14. 局部排氣與捕捉氣罩：Q(m³/min)=60AV（圓管A=πD²/4）；傘頂1.4PVD；外裝無凸緣Vc(10X²+A)、附凸緣×0.75；靠桌無凸緣Vc(5X²+A)、附凸緣0.5Vc(10X²+A)；單狹縫無凸緣3.7LVX、附凸緣2.6LVX（m³/s轉CMM乘60）。\n15. 排氣機定律：Q/V∝N¹、靜壓FSP∝N²、動力PWR∝N³。\n16. 導管風速與壓力：V(m/s)=4.04√Pv(mmH₂O)；PT=Ps+Pv（Pv恆正、風機上游Ps<0/PT<0、下游Ps>0/PT>0）。\n17. 呼吸防護具：P=1-η；多層串聯 η_total=1-Π(1-ηi)；危害比 HR=C/PEL（須PF≥HR）；最大使用濃度 MUC=PF×PEL。\n18. 電氣安全與感電（設施規則第260條）：V=IR、P=VI、1HP=746W、度數kWh=Pt/1000；單相I=P/V、三相I=P/(√3V)；串聯感電 I(mA)=(ΔV/ΣR)×1000；活線距離 ≤22kV:20cm、33:30、66:50、77:60、110:90、154:120、187:140、220:160、345:200、>345:300cm。\n19. 靜電放電能量：Q=CV、E(J)=1/2 CV²（1pF=10⁻¹²F、1J=1000mJ），E≥MIE具引燃危險。\n20. 衝剪安全距離（機械安全標準第8條）：光電 D=1.6(Tl+Ts)+C（ms,mm；遮光幅≤30→0、>30~35→200、>35~45→300、>45~50→400）；雙手操作 D=1.6(Tl+Ts)；雙手起動 D=1.6Tm（全轉式 Tm=(1/2+1/N)T_rev）。\n21. 吊掛鋼索（起重規則第65條）：鉛垂夾角θ→T=W/(2cosθ)、水平α→T=W/(2sinα)（兩索總夾角先除以2）；SF=斷裂荷重/單條張力T（吊掛≥6、載人≥10）。\n22. 起重機仰角與額定荷重：tanθ=(H-d)/Lh、sinθ=(H-d)/L（d為第260條界限距離轉m）；額定荷重=W_max-W_吊具。\n23. 研磨輪周邊速度（設施規則第62條）：V(m/min)=πDN=πd(mm)N/1000（出廠增加50%即1.5倍速率試驗；每日試轉1分鐘、更換防護罩下試轉3分鐘）。\n24. 堆高機頂蓬與鏈條（機械安全標準第79/83條）：W_頂蓬=min(2W_max,4公噸)、P=W_頂蓬/(L×B)；鏈條安全係數 SF≥5（單條 F_單=5W_max/n）。\n25. 施工架（營造標準第39/59條）：移動式架高H含腳輪，H≤7.7L-5（L=W+2X，X≥(H+5-7.7W)/15.4）；框式壁連座垂直≤9m、水平≤8m（無條件進位）。\n26. 高壓氣體與汽化膨脹（高壓規則第2條）：P1V1/T1=P2V2/T2（表壓+1.033、°C+273、問表壓算完-1.033）；PV=nRT(R=0.082)；汽化膨脹倍數=V_氣/V_液。\n27. 高壓氣體冷凍能力（高壓規則第20/26條）：離心式=P_kW/1.2（或P_W/1200）、吸收式=Q_in/6640（一日≥3公噸為法定冷凍機器）。\n28. 混合氣體爆炸界限與校正因子（勒沙特列定律）：LEL_mix=100/Σ(Vi/LELi)、UEL_mix=100/Σ(Vi/UELi)；異質偵測器實際%LEL=讀值×CF。\n29. 爆炸危險度與Jones理論：危險度H=(UEL-LEL)/LEL；完全燃燒需氧n_O2=a+b/4-c/2；Cst(%)=100/(1+4.76 n_O2)；理論LEL=0.55 Cst、UEL=3.5 Cst。\n\n【四步驟互動流程】\n▶ 步驟1（我傳題目照片或題幹時）：依序列出「①題型與法規依據 ②核心公式與單位 ③條件整理與陷阱 ④逐步算式與單位換算」，結尾問我：\n「看懂這題了嗎？回覆數字繼續：1️⃣ 同公式改數字出新題（先不給答案） 2️⃣ 加單位陷阱出進階題（先不給答案） 3️⃣ 講解對應法規重點」\n▶ 步驟2（我回 1、2 或要求出題時）：維持同公式改數字出 1 題新題，【嚴格禁止透露答案與算式】，提醒我用考場計算機算完再回傳數字。\n▶ 步驟3&4（我回傳答案時）：先判對錯，再列出新題完整推導步驟與正解讓我逐行抓錯，並提醒我確認公式與單位後自己再按一次計算機驗算。\n\n如果你準備好了，請簡短回覆「收到！請上傳你的乙勞計算題照片，或告訴我你想練習哪一個題型」，並等待我傳題目（若我這則訊息已附題目照片，請直接開始步驟 1 講解）！";
 
     const EMBEDDED_LITE_PROMPT = "這是台灣乙勞（職業安全衛生管理乙級）的計算題，請用繁體中文依台灣勞動部法定標準，直接用純文字在對話框一步步列出公式、單位換算、常見陷阱與完整計算過程（不要使用 Canvas 或互動卡片）；講解完後問我要不要維持同一公式改數字出一題純文字計算題讓我練（先不要給我答案）！";
 
@@ -4074,9 +4188,41 @@
     let quizChecked = false;
     let quizShowFull = false;
     let quizOnlyWeak = false;
+    let quizCatSelected = "all";
+    let masteredIds = loadMasteredIds();
+    let sessionCorrectSlots = 0;
+    let sessionTotalSlots = 0;
+    let currentPracticeContext = null; // { type: 'single'|'weak', item?, diff: 'trap'|'basic' }
     let quizShuffledOpts = {};
     let quizUserAnswers = {};
     let currentModalPrompt = "";
+
+    function loadMasteredIds() {
+      try {
+        const raw = localStorage.getItem("osh_calc_mastered_ext_v1");
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) { return []; }
+    }
+    function saveMasteredIds() {
+      try {
+        localStorage.setItem("osh_calc_mastered_ext_v1", JSON.stringify(masteredIds));
+      } catch (e) {}
+    }
+
+    function buildPracticePrompt(ctx) {
+      const isBasic = ctx.diff === "basic";
+      const diffInstruction = isBasic
+        ? "出 1 題「基礎暖身計算題」（所有條件直接給標準法定單位，不設額外單位陷阱，幫我先熟悉套公式與按計算機）"
+        : "出 1 題包含「考場常見單位換算與觀念陷阱」的實戰計算題（例如故意給表壓力、公分、分鐘或干擾數據）";
+      if (ctx.type === "single" && ctx.item) {
+        const item = ctx.item;
+        const formulaStr = item.formulas.join("；");
+        return `【直接出題指令】請依台灣職業安全衛生管理乙級（乙勞）法定標準（依據：${item.law}），針對【${item.title}】使用公式「${formulaStr}」，立刻${diffInstruction}！\n\n【嚴格輸出規定】\n1. 請直接用「純文字」把完整題目印在對話框裡！絕對不要使用 Canvas、互動測驗卡片、A/B/C/D 選擇題，也不要產生需要點「開啟」的檔案或視窗（避免手機無法開啟）。\n2. 不要輸出無關前言或閒聊，直接給出本題題目。\n3. 本回合絕對禁止透露答案或算式，題目最後請提示我用計算機算完後回覆答案，你再幫我列出完整推導與逐行批改。`;
+      }
+      const specs = FORMULAS.filter(f => weakIds.includes(f.id))
+        .map(f => `・${f.title}（${f.formulas[0]}）`).join("\n");
+      return `【直接出題指令】我正在做台灣乙勞考前總複習，目前這幾個計算題型最不熟：\n${specs}\n\n請依台灣勞動部法定標準，從中挑 1 題立刻${diffInstruction}考我！\n\n【嚴格輸出規定】\n1. 請直接用「純文字」把完整題目印在對話框裡！絕對不要使用 Canvas、互動測驗卡片、A/B/C/D 選擇題，也不要產生需要點「開啟」的檔案或視窗。\n2. 本回合絕對禁止透露答案或算式，等我回傳計算結果後再列出完整推導與逐行批改。`;
+    }
 
     function loadWeakIds() {
       try {
@@ -4130,14 +4276,22 @@
       return Promise.resolve();
     }
 
-    function openGemWithPrompt(promptText, titleText, showModeSwitch = false) {
+    function openGemWithPrompt(promptText, titleText, showModeSwitch = false, practiceCtx = null) {
       currentModalPrompt = promptText;
+      currentPracticeContext = practiceCtx;
       document.getElementById("gemModalTitle").textContent = titleText || "🤖 乙勞計算題專屬 AI 助教（免設定・貼上即用）";
       document.getElementById("gemModalPrompt").textContent = promptText;
       document.getElementById("gemModalTabs").classList.toggle("hidden", !showModeSwitch);
+      const diffTabs = document.getElementById("gemDiffTabs");
+      diffTabs.classList.toggle("hidden", !practiceCtx);
+      if (practiceCtx) {
+        const isTrap = practiceCtx.diff !== "basic";
+        document.getElementById("diffTrapBtn").className = isTrap ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+        document.getElementById("diffBasicBtn").className = !isTrap ? "btn btn-accent btn-sm" : "btn btn-outline btn-sm";
+      }
       document.getElementById("gemModalDesc").innerHTML = showModeSwitch
         ? "已將「四步驟防呆系統指令」與「台灣完整 29 組法定公式知識庫」完整內嵌！不用額外匯入檔案，按下方按鈕<strong>一鍵複製並前往 Gemini 網頁版</strong>，貼上（Ctrl+V / 長按貼上）再附上題目照片就能直接開跑："
-        : "已將這個題型的<strong>台灣法定公式與防錯規則</strong>打包成專屬練習指令！按下方按鈕<strong>一鍵複製並前往 Gemini 網頁版</strong>貼上即可開始練題：";
+        : "已將這個題型的<strong>台灣法定公式與防錯規則</strong>打包成專屬練習指令（可切換「🔥 考場陷阱題」或「🌱 基礎暖身題」），按下方按鈕<strong>複製並前往 Gemini 網頁版</strong>貼上即可直接出題：";
       document.getElementById("gemModal").classList.add("open");
     }
 
@@ -4183,7 +4337,7 @@
             ${formulasHtml}
           </div>
 
-          ${item.diagramSvg ? `<div class="diagram-box"><div class="diagram-label"><span>🖼️ 原創觀念示意圖（程式碼向量繪製）</span><span style="font-size:11px;color:var(--text-muted);font-weight:600;">搭配公式更好懂</span></div><div class="diagram-canvas">${item.diagramSvg}</div></div>` : ""}
+          ${item.diagramSvg ? `<div class="diagram-box" data-zoom-svg="${item.id}" title="點擊放大檢視示意圖"><div class="diagram-label"><span>🖼️ 原創觀念示意圖（程式碼向量繪製）</span><span class="zoom-pill">🔍 點擊放大檢視</span></div><div class="diagram-canvas">${item.diagramSvg}</div></div>` : ""}
 
           <div class="two-col">
             <div class="sub-box">
@@ -4215,13 +4369,21 @@
       container.querySelectorAll("[data-toggle-weak]").forEach(btn => {
         btn.addEventListener("click", () => toggleWeak(btn.dataset.toggleWeak));
       });
+      container.querySelectorAll("[data-zoom-svg]").forEach(box => {
+        box.addEventListener("click", () => {
+          const item = FORMULAS.find(f => f.id === box.dataset.zoomSvg);
+          if (!item || !item.diagramSvg) return;
+          document.getElementById("svgZoomTitle").textContent = "🖼️ " + item.title + "｜原創觀念示意圖";
+          document.getElementById("svgZoomStage").innerHTML = item.diagramSvg;
+          document.getElementById("svgZoomModal").classList.add("open");
+        });
+      });
       container.querySelectorAll("[data-practice-id]").forEach(btn => {
         btn.addEventListener("click", () => {
           const item = FORMULAS.find(f => f.id === btn.dataset.practiceId);
           if (!item) return;
-          const formulaStr = item.formulas.join("；");
-          const prompt = `【直接出題指令】請依台灣職業安全衛生管理乙級（乙勞）法定標準（依據：${item.law}），針對【${item.title}】使用公式「${formulaStr}」，立刻出 1 題包含考場常見單位換算陷阱的「計算題」讓我練習！\n\n【嚴格輸出規定】\n1. 請直接用「純文字」把完整題目印在對話框裡！絕對不要使用 Canvas、互動測驗卡片、A/B/C/D 選擇題，也不要產生需要點「開啟」的檔案或視窗（避免手機無法開啟）。\n2. 不要輸出無關前言或閒聊，直接給出本題題目。\n3. 本回合絕對禁止透露答案或算式，題目最後請提示我用計算機算完後回覆答案，你再幫我列出完整推導與逐行批改。`;
-          openGemWithPrompt(prompt, `🤖 題型特訓：${item.title}`, false);
+          const ctx = { type: "single", item, diff: "trap" };
+          openGemWithPrompt(buildPracticePrompt(ctx), `🤖 題型特訓：${item.title}`, false, ctx);
         });
       });
     }
@@ -4354,11 +4516,47 @@
       });
     }
 
+    function renderQuizCatDropdown() {
+      const sel = document.getElementById("quizCatFilter");
+      if (!sel) return;
+      sel.innerHTML = `<option value="all">📚 全部單元（${FORMULAS.length} 組）</option>` +
+        CATEGORIES.map(c => {
+          const cnt = FORMULAS.filter(f => f.cat === c.id).length;
+          return `<option value="${c.id}" ${quizCatSelected === c.id ? "selected" : ""}>${c.icon} ${c.name}（${cnt} 組）</option>`;
+        }).join("");
+    }
+
+    function renderQuizStatsBar() {
+      const bar = document.getElementById("quizStatsBar");
+      if (!bar) return;
+      const acc = sessionTotalSlots > 0 ? Math.round((sessionCorrectSlots / sessionTotalSlots) * 100) + "%" : "尚未作答";
+      bar.innerHTML = `
+        <div class="quiz-stats-pills">
+          <span class="stat-pill">🏆 已掌握：<strong>${masteredIds.length} / ${FORMULAS.length}</strong> 組</span>
+          <span class="stat-pill">🎯 本輪正確率：<strong>${acc}</strong>${sessionTotalSlots > 0 ? `（${sessionCorrectSlots}/${sessionTotalSlots} 格）` : ""}</span>
+        </div>
+        ${masteredIds.length > 0 ? `<button class="btn btn-outline btn-sm" id="resetMasteredBtn" style="padding:3px 9px;font-size:11.5px;">重置掌握紀錄</button>` : ""}
+      `;
+      const rst = document.getElementById("resetMasteredBtn");
+      if (rst) {
+        rst.addEventListener("click", () => {
+          masteredIds = [];
+          saveMasteredIds();
+          renderQuizStatsBar();
+          showToast("已重置已掌握進度紀錄");
+        });
+      }
+    }
+
     function initQuiz(shuffle = true) {
-      const source = quizOnlyWeak ? FORMULAS.filter(f => weakIds.includes(f.id)) : [...FORMULAS];
+      let source = quizOnlyWeak ? FORMULAS.filter(f => weakIds.includes(f.id)) : [...FORMULAS];
+      if (!quizOnlyWeak && quizCatSelected !== "all") {
+        source = source.filter(f => f.cat === quizCatSelected);
+      }
       quizDeck = shuffle ? shuffleArray(source) : [...source];
       quizIdx = 0;
       prepareQuizCardState(quizDeck[0]);
+      renderQuizStatsBar();
       renderQuiz();
     }
 
@@ -4367,7 +4565,7 @@
       const prog = document.getElementById("quizProgress");
       if (!quizDeck.length) {
         prog.style.width = "0%";
-        body.innerHTML = `<div class="empty-box"><div class="big">🎉</div>目前「待加強清單」是空的！可以先切換回「全部 29 組公式」開始考前空格填空自測。</div>`;
+        body.innerHTML = `<div class="empty-box"><div class="big">🎉</div>目前篩選條件下沒有題目！可以先切換回「全部 29 組」開始考前空格填空自測。</div>`;
         return;
       }
       const item = quizDeck[quizIdx];
@@ -4464,7 +4662,16 @@
             showToast(`還有 ${totalSlots - filled} 個空格沒選喔！先憑直覺猜看看更能加深印象`);
             return;
           }
+          let roundOk = 0;
+          item.blanks.forEach((b, bi) => {
+            b.slots.forEach((s, si) => {
+              if ((quizUserAnswers[`${bi}_${si}`] || "") === s.answer) roundOk++;
+            });
+          });
+          sessionCorrectSlots += roundOk;
+          sessionTotalSlots += totalSlots;
           quizChecked = true;
+          renderQuizStatsBar();
           renderQuiz();
         });
         document.getElementById("revealAllBtn").addEventListener("click", () => {
@@ -4485,11 +4692,16 @@
         document.getElementById("markKnownBtn").addEventListener("click", () => {
           const pos = weakIds.indexOf(item.id);
           if (pos >= 0) { weakIds.splice(pos, 1); saveWeakIds(); }
-          showToast("✅ 太棒了！標記為已熟練");
+          if (!masteredIds.includes(item.id)) { masteredIds.push(item.id); saveMasteredIds(); }
+          renderQuizStatsBar();
+          showToast("✅ 太棒了！已計入「已掌握」進度");
           nextQuizCard();
         });
         document.getElementById("markWeakNextBtn").addEventListener("click", () => {
           if (!weakIds.includes(item.id)) { weakIds.push(item.id); saveWeakIds(); }
+          const mpos = masteredIds.indexOf(item.id);
+          if (mpos >= 0) { masteredIds.splice(mpos, 1); saveMasteredIds(); }
+          renderQuizStatsBar();
           showToast("⚠️ 已收進考前待加強清單！");
           nextQuizCard();
         });
@@ -4503,7 +4715,7 @@
         prepareQuizCardState(quizDeck[quizIdx]);
         renderQuiz();
       } else {
-        showToast("🎉 全部公式空格填空總複習完成！已重新洗牌。");
+        showToast("🎉 本輪空格填空總複習完成！已重新洗牌。");
         initQuiz(true);
       }
     }
@@ -4580,8 +4792,17 @@
       renderSearchResults();
     });
 
+    document.getElementById("quizCatFilter").addEventListener("change", (e) => {
+      quizCatSelected = e.target.value;
+      quizOnlyWeak = false;
+      document.getElementById("quizModeAll").classList.toggle("active", quizCatSelected === "all");
+      document.getElementById("quizModeWeak").classList.remove("active");
+      initQuiz(true);
+    });
     document.getElementById("quizModeAll").addEventListener("click", () => {
       quizOnlyWeak = false;
+      quizCatSelected = "all";
+      document.getElementById("quizCatFilter").value = "all";
       document.getElementById("quizModeAll").classList.add("active");
       document.getElementById("quizModeWeak").classList.remove("active");
       initQuiz(true);
@@ -4610,10 +4831,65 @@
         showToast("請先將至少 1 個不熟的題型加入「待加強清單」喔！");
         return;
       }
-      const specs = FORMULAS.filter(f => weakIds.includes(f.id))
-        .map(f => `・${f.title}（${f.formulas[0]}）`).join("\n");
-      const prompt = `【直接出題指令】我正在做台灣乙勞考前總複習，目前這幾個計算題型最不熟：\n${specs}\n\n請依台灣勞動部法定標準，從中挑 1 題立刻出 1 道包含考場單位陷阱的計算題考我！\n\n【嚴格輸出規定】\n1. 請直接用「純文字」把完整題目印在對話框裡！絕對不要使用 Canvas、互動測驗卡片、A/B/C/D 選擇題，也不要產生需要點「開啟」的檔案或視窗。\n2. 本回合絕對禁止透露答案或算式，等我回傳計算結果後再列出完整推導與逐行批改。`;
-      openGemWithPrompt(prompt, "🤖 弱點總複習特訓指令", false);
+      const ctx = { type: "weak", diff: "trap" };
+      openGemWithPrompt(buildPracticePrompt(ctx), "🤖 弱點總複習特訓指令", false, ctx);
+    });
+
+    document.getElementById("copyWeakSyncBtn").addEventListener("click", () => {
+      if (!weakIds.length) {
+        showToast("待加強清單目前是空的，先加入幾個不熟題型再產生同步連結喔！");
+        return;
+      }
+      const base = location.protocol.startsWith("http")
+        ? (location.origin + location.pathname)
+        : "https://albbaonu.github.io/osh-calc-helper/";
+      const syncUrl = base + "?weak=" + encodeURIComponent(weakIds.join(","));
+      copyText(syncUrl).then(() => {
+        showToast(`✅ 已複製同步連結（含 ${weakIds.length} 組待加強）！傳到 LINE 用手機點開即可同步`);
+      });
+    });
+
+    document.getElementById("printWeakBtn").addEventListener("click", () => {
+      if (!weakIds.length) {
+        showToast("待加強清單目前是空的，請先加入題型再列印 A4 急救小抄！");
+        return;
+      }
+      const items = FORMULAS.filter(f => weakIds.includes(f.id));
+      const sheet = document.getElementById("printSheet");
+      sheet.innerHTML = `
+        <div class="print-header">
+          <h2>台灣乙勞計算題｜我的考前待加強急救小抄</h2>
+          <span>共 ${items.length} 組重點公式（僅含台灣法定公式與陷阱）</span>
+        </div>
+        ${items.map((f, idx) => `
+          <div class="print-card">
+            <h3>${idx + 1}. ${f.title}</h3>
+            <div class="print-law">依據：${f.law}</div>
+            <div class="print-formulas">${f.formulas.map(line => `<div>${line}</div>`).join("")}</div>
+            <ul class="print-traps">${f.traps.map(t => `<li>⚠ ${t}</li>`).join("")}</ul>
+            <div class="print-mnemonic">💡 ${f.mnemonic}</div>
+          </div>
+        `).join("")}
+      `;
+      window.print();
+    });
+
+    document.getElementById("diffTrapBtn").addEventListener("click", () => {
+      if (!currentPracticeContext) return;
+      currentPracticeContext.diff = "trap";
+      document.getElementById("diffTrapBtn").className = "btn btn-primary btn-sm";
+      document.getElementById("diffBasicBtn").className = "btn btn-outline btn-sm";
+      currentModalPrompt = buildPracticePrompt(currentPracticeContext);
+      document.getElementById("gemModalPrompt").textContent = currentModalPrompt;
+    });
+
+    document.getElementById("diffBasicBtn").addEventListener("click", () => {
+      if (!currentPracticeContext) return;
+      currentPracticeContext.diff = "basic";
+      document.getElementById("diffBasicBtn").className = "btn btn-accent btn-sm";
+      document.getElementById("diffTrapBtn").className = "btn btn-outline btn-sm";
+      currentModalPrompt = buildPracticePrompt(currentPracticeContext);
+      document.getElementById("gemModalPrompt").textContent = currentModalPrompt;
     });
 
     document.getElementById("openGemTopBtn").addEventListener("click", () => {
@@ -4664,10 +4940,24 @@
 
     // Init
     document.getElementById("schoolBadge").textContent = CONFIG.schoolBadge;
+    (function importWeakFromUrl() {
+      try {
+        const w = new URLSearchParams(location.search).get("weak");
+        if (!w) return;
+        const validSet = new Set(FORMULAS.map(f => f.id));
+        const incoming = w.split(",").map(s => s.trim()).filter(id => validSet.has(id));
+        if (!incoming.length) return;
+        incoming.forEach(id => { if (!weakIds.includes(id)) weakIds.push(id); });
+        saveWeakIds();
+        document.querySelector('[data-tab="weak"]')?.click();
+        setTimeout(() => showToast(`✅ 已從跨裝置連結同步 ${incoming.length} 組待加強題型！`), 200);
+      } catch (e) {}
+    })();
     saveWeakIds();
     renderCategories();
     renderHotChips();
     renderSearchResults();
+    renderQuizCatDropdown();
     initQuiz(false);
     renderWeakList();
   </script>
